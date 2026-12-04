@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Solid Period Tracker</title>
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <solid-ui-provider>
+      <header>
+        <img src="/images/solid-emblem.svg" alt="Solid">
+        <solid-ui-account></solid-ui-account>
+      </header>
+      <main class="hero">
+        <img src="/images/blood.png" alt="">
+        <h1>Hello! I'm your period tracker</h1>
+        <p>Let me tell you when to expect your period.</p>
+        <p>And over time I can make statistics for you.</p>
+        <p data-session-status aria-live="polite"></p>
+        <p data-session-error role="alert"></p>
+        <p data-pod-status aria-live="polite"></p>
+        <p data-pod-error role="alert"></p>
+        <p><a href="https://solidproject.org/users/get-a-pod" target="_blank" rel="noopener noreferrer">Get a Solid account</a></p>
+        <nav aria-label="Prototype pages">
+          <a href="/registrationIntro/">Registration</a>
+          <a href="/accountData/dashboard.html">Dashboard</a>
+          <a href="/accountData/editData.html">Edit data</a>
+          <a href="/accountData/moodLogs.html">Mood logs</a>
+          <a href="/accountData/statistics.html">Statistics</a>
+        </nav>
+      </main>
+    </solid-ui-provider>
+  </body>
+</html>

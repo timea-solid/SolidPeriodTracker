@@ -23,33 +23,45 @@ If for some reason Gitter does not work for you, let's have a private conversati
 * Calendar HTML and JS is based on [cdd-trick.com](https://css-tricks.com/how-to-make-a-monthly-calendar-with-real-data/);
 
 # Getting Started
-First, run the development server:
+The app uses SolidOS web components and `solid-logic` for authentication. Install
+Node.js 20.19+ within 20.x, 22.13+ within 22.x, or 24+, then run:
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open the URL printed by Vite (normally [http://localhost:5173](http://localhost:5173)).
+Use the account control to sign in with a Solid identity or sign out.
+The home page checks the first Pod listed in the WebID profile for a
+`periodTracker/` container and opens the registration prototype if it is absent.
+It reports access or discovery errors instead of treating them as absence.
 
-You can start editing the page by modifying `pages/index.tsx`. The page auto-updates as you edit the file.
+```bash
+npm test
+npm run lint
+npm run build
+npm start
+```
 
-[API routes](https://nextjs.org/docs/api-routes/introduction) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.ts`.
+`npm start` previews the production build. Production hosting must serve the
+generated `dist/` directory and its subdirectories. The source HTML files
+correspond to the existing home, registration, dashboard, edit, mood and
+statistics screens.
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/api-routes/introduction) instead of React pages.
+## Prototype limitations
 
-## Learn More
+Registration, editing, mood logging and statistics remain unfinished prototypes.
+The registration form does not save data. The dashboard calendar displays dates
+but does not read or predict periods. `newAccount/registration.js` is historical
+prototype code and is not loaded by the application.
+The lint command covers the active application and tests, not that historical file.
 
-To learn more about Next.js, take a look at the following resources:
+The offline tests cover calendar boundaries, session display, mocked Pod discovery
+and the no-Inrupt dependency policy. They do not verify a real login, Pod access,
+browser behavior or compatibility with an identity provider. Before relying on the app, test those
+flows using a local test Pod and synthetic data; do not use real health data for
+testing. The files in `data/` remain unchanged.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+See the [SolidOS restack plan](docs/requirements/2026-12-04-solidos-restack.md)
+for the scope, constraints and acceptance checks.

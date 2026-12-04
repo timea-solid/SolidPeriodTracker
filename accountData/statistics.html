@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="description" content="Vanilla Javascript with Solid">
@@ -7,10 +7,10 @@
     <meta name="author" content="Timea Turdean">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Period tracker</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta2/css/fontawesome.min.css" integrity="sha512-Rcr1oG0XvqZI1yv1HIg9LgZVDEhf2AHjv+9AuD1JXWGLzlkoKDVvE925qySLcEywpMAYA/rkg296MkvqBF07Yw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script type="module" src="/src/main.js"></script>
 </head>
 <body class="container">
+    <solid-ui-provider>
     <header class="header">
         <div class="header-left">
             <img class="logo-img" src="/images/solid-emblem.svg" /> 
@@ -18,19 +18,18 @@
         <div class="header-center">
             <h1 class="title">Hello! I'm a period tracker</h1>
         </div>
-        <div class="header-right" id="loginStatusArea"></div>
+        <div class="header-right"><solid-ui-account></solid-ui-account></div>
     </header>
 
     <div class="main">
 
-        <form>
-            <button type="submit">Login with Solid</button>
-            <br>
-            <button type="submit">Register</button>
-        </form>
+        <p data-session-status aria-live="polite"></p>
+        <p data-session-error role="alert"></p>
+        <p class="notice">Statistics are an unfinished prototype.</p>
+        <a href="/registrationIntro/">Register</a>
         
     </div>
 
-<script type="text/javascript" src="app.js"></script>
+    </solid-ui-provider>
 </body>
 </html> 

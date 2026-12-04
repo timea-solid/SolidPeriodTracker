@@ -129,6 +129,11 @@
 
 ## After the tasks
 
+Offline verification during implementation: `npm ci --offline --no-audit --no-fund`,
+`npm test`, `npm run lint` and `npm run build`. The dependency tree contains no
+Inrupt packages, and the `data/` hashes match the baseline above. Browser, real
+authentication, Pod integration and independent fresh review remain unverified.
+
 1. **Fresh review:** Request an independent review of the completed changes, with special attention to the review focus. Address findings with a failing test first where applicable.
 2. **Use it:** Demonstrate the result using synthetic data and the local test Pod. Do not access or modify a real Pod without separate permission.
 3. **Ask me:** Is the result acceptable? Ask separately before any commit, push or release.
