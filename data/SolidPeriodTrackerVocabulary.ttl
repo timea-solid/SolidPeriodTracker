@@ -12,14 +12,14 @@
 # Vocabulary metadata
 ###
 
-<https://timea.solidcommunity.net/SolidPeriodTracker/data/SolidPeriodTrackerVocabulary> a owl:Ontology;
+<https://timea.solidcommunity.net/apps/PeriodTracker/data/PeriodTrackerVocabulary.ttl> a owl:Ontology;
   dcterms:created "2023-01-05T21:01:10.093Z"^^xsd:dateTime;
   dcterms:creator <https://timea.solidcommunity.net/profile/card#me>;
-  app:baseUrl "https://timea.solidcommunity.net/SolidPeriodTracker/data/SolidPeriodTrackerVocabulary";
+  app:baseUrl "https://timea.solidcommunity.net/apps/PeriodTracker/data/PeriodTrackerVocabulary.ttl";
   app:resourceSeparator "#";
-  app:containsAttributeProperty <https://timea.solidcommunity.net/SolidPeriodTracker/data/SolidPeriodTrackerVocabulary#startDate>,
-    <https://timea.solidcommunity.net/SolidPeriodTracker/data/SolidPeriodTrackerVocabulary#endDate>, <https://timea.solidcommunity.net/SolidPeriodTracker/data/SolidPeriodTrackerVocabulary#periodLength>, <https://timea.solidcommunity.net/SolidPeriodTracker/data/SolidPeriodTrackerVocabulary#averageCycleLength>, <https://timea.solidcommunity.net/SolidPeriodTracker/data/SolidPeriodTrackerVocabulary#averagePeriodLength>, <https://timea.solidcommunity.net/SolidPeriodTracker/data/SolidPeriodTrackerVocabulary#cycleLength>;
-  app:containsCustomType <https://timea.solidcommunity.net/SolidPeriodTracker/data/SolidPeriodTrackerVocabulary#Period-Entry>, <https://timea.solidcommunity.net/SolidPeriodTracker/data/SolidPeriodTrackerVocabulary#Statistic>, <https://timea.solidcommunity.net/SolidPeriodTracker/data/SolidPeriodTrackerVocabulary#Period-Statistic>, <https://timea.solidcommunity.net/SolidPeriodTracker/data/SolidPeriodTrackerVocabulary#Cycle-Statistic>;
+  app:containsAttributeProperty <https://timea.solidcommunity.net/apps/PeriodTracker/data/PeriodTrackerVocabulary.ttl#startDate>,
+    <https://timea.solidcommunity.net/apps/PeriodTracker/data/PeriodTrackerVocabulary.ttl#endDate>, <https://timea.solidcommunity.net/apps/PeriodTracker/data/PeriodTrackerVocabulary.ttl#periodLength>, <https://timea.solidcommunity.net/apps/PeriodTracker/data/PeriodTrackerVocabulary.ttl#averageCycleLength>, <https://timea.solidcommunity.net/apps/PeriodTracker/data/PeriodTrackerVocabulary.ttl#averagePeriodLength>, <https://timea.solidcommunity.net/apps/PeriodTracker/data/PeriodTrackerVocabulary.ttl#cycleLength>;
+  app:containsCustomType <https://timea.solidcommunity.net/apps/PeriodTracker/data/PeriodTrackerVocabulary.ttl#Period-Entry>, <https://timea.solidcommunity.net/apps/PeriodTracker/data/PeriodTrackerVocabulary.ttl#Statistic>, <https://timea.solidcommunity.net/apps/PeriodTracker/data/PeriodTrackerVocabulary.ttl#Period-Statistic>, <https://timea.solidcommunity.net/apps/PeriodTracker/data/PeriodTrackerVocabulary.ttl#Cycle-Statistic>;
   
   app:hasLanguagePreference <urn:node1fh8aoltax8205438>;
   app:identifier "SolidPeriodTrackerVocabulary";
@@ -34,17 +34,17 @@
 ###
 
 
-<https://timea.solidcommunity.net/SolidPeriodTracker/data/SolidPeriodTrackerVocabulary#MenstrualCycleEntry> a owl:Class;
+<https://timea.solidcommunity.net/apps/PeriodTracker/data/PeriodTrackerVocabulary.ttl#MenstrualCycleEntry> a owl:Class;
   dcterms:created "2023-01-06T21:01:10.093Z"^^xsd:dateTime;
   dcterms:creator <https://timea.solidcommunity.net/profile/card#me>;
   rdfs:label "Menstrual cycle entry" .
 
-<https://timea.solidcommunity.net/SolidPeriodTracker/data/SolidPeriodTrackerVocabulary#PeriodEntry> a owl:Class;
+<https://timea.solidcommunity.net/apps/PeriodTracker/data/PeriodTrackerVocabulary.ttl#PeriodEntry> a owl:Class;
   dcterms:created "2023-01-05T21:01:10.093Z"^^xsd:dateTime;
   dcterms:creator <https://timea.solidcommunity.net/profile/card#me>;
   rdfs:label "Period entry" .
 
-<https://timea.solidcommunity.net/SolidPeriodTracker/data/SolidPeriodTrackerVocabulary#CycleStatistic> a owl:Class;
+<https://timea.solidcommunity.net/apps/PeriodTracker/data/PeriodTrackerVocabulary.ttl#CycleStatistic> a owl:Class;
   dcterms:created "2023-01-05T21:01:10.093Z"^^xsd:dateTime;
   dcterms:creator <https://timea.solidcommunity.net/profile/card#me>;
   rdfs:label "Cycle statistic" .
@@ -53,60 +53,60 @@
 # Vocabulary realationships.
 ###
 
-<https://timea.solidcommunity.net/SolidPeriodTracker/data/SolidPeriodTrackerVocabulary#hasPeriod> a owl:ObjectProperty;
+<https://timea.solidcommunity.net/apps/PeriodTracker/data/PeriodTrackerVocabulary.ttl#hasPeriod> a owl:ObjectProperty;
   dcterms:created "2023-01-06T13:35:34.141Z"^^xsd:dateTime;
   dcterms:creator <https://timea.solidcommunity.net/profile/card#me>;
-  rdfs:domain <https://timea.solidcommunity.net/SolidPeriodTracker/data/SolidPeriodTrackerVocabulary#MenstrualCycleEntry>;
+  rdfs:domain <https://timea.solidcommunity.net/apps/PeriodTracker/data/PeriodTrackerVocabulary.ttl#MenstrualCycleEntry>;
   rdfs:label "Has period entry"@en;
-  rdfs:range <https://timea.solidcommunity.net/SolidPeriodTracker/data/SolidPeriodTrackerVocabulary#PeriodEntry> .
+  rdfs:range <https://timea.solidcommunity.net/apps/PeriodTracker/data/PeriodTrackerVocabulary.ttl#PeriodEntry> .
   
 ###
 # Vocabulary attributes which are also realationships but range is rdfs:Resource or others.
 ###
 
-<https://timea.solidcommunity.net/SolidPeriodTracker/data/SolidPeriodTrackerVocabulary#startDate> a owl:DatatypeProperty;
+<https://timea.solidcommunity.net/apps/PeriodTracker/data/PeriodTrackerVocabulary.ttl#startDate> a owl:DatatypeProperty;
   dcterms:created "2023-01-05T21:01:10.093Z"^^xsd:dateTime;
   dcterms:creator <https://timea.solidcommunity.net/profile/card#me>;
   rdfs:label "Start date"@en;
   rdfs:range xsd:dateTime .
 
-<https://timea.solidcommunity.net/SolidPeriodTracker/data/SolidPeriodTrackerVocabulary#endDate> a owl:DatatypeProperty;
+<https://timea.solidcommunity.net/apps/PeriodTracker/data/PeriodTrackerVocabulary.ttl#endDate> a owl:DatatypeProperty;
   dcterms:created "2023-01-05T21:01:10.093Z"^^xsd:dateTime;
   dcterms:creator <https://timea.solidcommunity.net/profile/card#me>;
   rdfs:label "End date"@en;
   rdfs:range xsd:dateTime .
 
-<https://timea.solidcommunity.net/SolidPeriodTracker/data/SolidPeriodTrackerVocabulary#periodLength> a owl:DatatypeProperty;
+<https://timea.solidcommunity.net/apps/PeriodTracker/data/PeriodTrackerVocabulary.ttl#periodLength> a owl:DatatypeProperty;
   dcterms:created "2023-01-05T21:01:10.093Z"^^xsd:dateTime;
   dcterms:creator <https://timea.solidcommunity.net/profile/card#me>;
   rdfs:label "Period length"@en;
   rdfs:range xsd:integer .
 
-<https://timea.solidcommunity.net/SolidPeriodTracker/data/SolidPeriodTrackerVocabulary#cycleLength> a owl:DatatypeProperty;
+<https://timea.solidcommunity.net/apps/PeriodTracker/data/PeriodTrackerVocabulary.ttl#cycleLength> a owl:DatatypeProperty;
   dcterms:created "2023-01-05T21:01:10.093Z"^^xsd:dateTime;
   dcterms:creator <https://timea.solidcommunity.net/profile/card#me>;
   rdfs:label "Cycle length"@en;
   rdfs:range xsd:integer .
 
-<https://timea.solidcommunity.net/SolidPeriodTracker/data/SolidPeriodTrackerVocabulary#averageCycleLength> a owl:DatatypeProperty;
+<https://timea.solidcommunity.net/apps/PeriodTracker/data/PeriodTrackerVocabulary.ttl#averageCycleLength> a owl:DatatypeProperty;
   dcterms:created "2023-01-05T21:01:10.093Z"^^xsd:dateTime;
   dcterms:creator <https://timea.solidcommunity.net/profile/card#me>;
   rdfs:label "Averge cycle length"@en;
   rdfs:range xsd:integer .
 
-<https://timea.solidcommunity.net/SolidPeriodTracker/data/SolidPeriodTrackerVocabulary#averagePeriodLength> a owl:DatatypeProperty;
+<https://timea.solidcommunity.net/apps/PeriodTracker/data/PeriodTrackerVocabulary.ttl#averagePeriodLength> a owl:DatatypeProperty;
   dcterms:created "2023-01-05T21:01:10.093Z"^^xsd:dateTime;
   dcterms:creator <https://timea.solidcommunity.net/profile/card#me>;
   rdfs:label "Averge period length"@en;
   rdfs:range xsd:integer .
 
-<https://timea.solidcommunity.net/SolidPeriodTracker/data/SolidPeriodTrackerVocabulary#year> a owl:DatatypeProperty;
+<https://timea.solidcommunity.net/apps/PeriodTracker/data/PeriodTrackerVocabulary.ttl#year> a owl:DatatypeProperty;
   dcterms:created "2023-01-05T21:01:10.093Z"^^xsd:dateTime;
   dcterms:creator <https://timea.solidcommunity.net/profile/card#me>;
   rdfs:label "Year"@en;
   rdfs:range xsd:integer .
 
-<https://timea.solidcommunity.net/SolidPeriodTracker/data/SolidPeriodTrackerVocabulary#numberOfMonths> a owl:DatatypeProperty;
+<https://timea.solidcommunity.net/apps/PeriodTracker/data/PeriodTrackerVocabulary.ttl#numberOfMonths> a owl:DatatypeProperty;
   dcterms:created "2023-01-05T21:01:10.093Z"^^xsd:dateTime;
   dcterms:creator <https://timea.solidcommunity.net/profile/card#me>;
   rdfs:label "Number of months"@en;
