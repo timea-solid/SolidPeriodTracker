@@ -1,6 +1,7 @@
 const BASE_URL =
   'https://timea.solidcommunity.net/apps/PeriodTracker/data/PeriodTrackerVocabulary.ttl';
 const RESOURCE_SEPARATOR = '#';
+const VOCABULARY_VERSION = '1.0.0';
 
 //Ontology classes
 const PERIOD_ENTRY_CLASS = BASE_URL + RESOURCE_SEPARATOR + 'PeriodEntry';
@@ -21,6 +22,8 @@ const AVERAGE_PERIOD_LENGTH =
 
 //use it as for example: ONTOLOGY.Statistic
 const ONTOLOGY = {
+  version: VOCABULARY_VERSION,
+  ontologyUrl: BASE_URL,
   PeriodEntry: PERIOD_ENTRY_CLASS,
   Statistic: STATISTIC_CLASS,
   CycleStatistic: CYCLE_STATISTIC_CLASS,

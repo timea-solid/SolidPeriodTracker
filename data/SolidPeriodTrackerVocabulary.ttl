@@ -14,7 +14,9 @@
 
 <https://timea.solidcommunity.net/apps/PeriodTracker/data/PeriodTrackerVocabulary.ttl> a owl:Ontology;
   dcterms:created "2023-01-05T21:01:10.093Z"^^xsd:dateTime;
+  dcterms:modified "2026-12-04T21:46:44.384+01:00"^^xsd:dateTime;
   dcterms:creator <https://timea.solidcommunity.net/profile/card#me>;
+  owl:versionInfo "1.0.0";
   app:baseUrl "https://timea.solidcommunity.net/apps/PeriodTracker/data/PeriodTrackerVocabulary.ttl";
   app:resourceSeparator "#";
   app:containsAttributeProperty <https://timea.solidcommunity.net/apps/PeriodTracker/data/PeriodTrackerVocabulary.ttl#startDate>,
