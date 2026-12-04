@@ -8,6 +8,7 @@ Build a privacy-first period tracking web app using the Solid ecosystem. The app
 - The existing ontology and data model must be kept as the source of truth.
 - The web app is the first priority.
 - A Java backend may be added later as an API layer, but it must not replace the Solid pod as the user data store.
+- A mobile app might be added later.
 - The system must be designed for privacy, user control, and future extension.
 
 ## Existing model to preserve
