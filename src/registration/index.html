@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Get started - Period Tracker</title>
+    <link rel="icon" type="image/png" href="/images/blood.png">
+    <link rel="stylesheet" href="/shared/app.css">
+    <script type="module" src="/shared/main.ts"></script>
+  </head>
+  <body>
+    <solid-ui-provider>
+      <header class="site-header">
+        <a class="brand" href="/"><img src="/images/blood.png" width="44" height="44" alt=""><span>Period Tracker<small>A little care, every cycle</small></span></a>
+        <solid-ui-account></solid-ui-account>
+      </header>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="/">Home</a><a href="/calendar/">Calendar</a><a href="/period-data/">Period data</a><a href="/mood/">Mood</a><a href="/statistics/">Statistics</a><a href="/registration/" aria-current="page">Get started</a>
+      </nav>
+      <main class="page-content">
+        <p class="eyebrow" role="heading" aria-level="1">Getting started</p>
+        <p class="intro">A little preparation for your tracking journey.</p>
+        <p data-session-status aria-live="polite"></p>
+        <p data-session-error role="alert"></p>
+        <p class="notice">Registration is an unfinished prototype.</p>
+        <a class="primary-link" href="/registration/prototype.html">View registration prototype <span aria-hidden="true">→</span></a>
+      </main>
+      <footer class="site-footer">
+        <p>Created with <span role="img" aria-label="love">❤️</span> by <a href="https://timea.solidcommunity.net/">Timea Turdean</a> · <a href="https://github.com/timea-solid/SolidPeriodTracker">Source</a> · <a href="https://github.com/timea-solid/SolidPeriodTracker/releases" aria-label="Release notes for version %APP_VERSION%">v%APP_VERSION%</a></p>
+      </footer>
+    </solid-ui-provider>
+  </body>
+</html>
