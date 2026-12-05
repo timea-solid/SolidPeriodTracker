@@ -2,6 +2,7 @@ import 'solid-ui/components/provider';
 import 'solid-ui/components/account';
 import 'solid-ui/components/button';
 import 'solid-ui/theme.css';
+import '@picocss/pico/css/pico.pink.min.css';
 import { authn, authSession, store } from 'solid-logic';
 import { observePod } from './pod.mjs';
 import { bindSession } from './session.mjs';

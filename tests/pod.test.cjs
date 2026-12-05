@@ -65,7 +65,7 @@ test('Pod access errors are visible and do not trigger registration', async () =
   let navigated = false;
   await observePod(session, store, status, error, () => { navigated = true; })();
   assert.equal(navigated, false);
-  assert.match(error.textContent, /Unable to check your Solid Pod/);
+  assert.match(error.textContent, /Unable to check your storage/);
 });
 
 test('a missing tracker container opens registration', async () => {

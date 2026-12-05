@@ -1,16 +1,25 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Home - Solid Period Tracker</title>
+    <title>Home - Period Tracker</title>
+    <link rel="icon" type="image/png" href="/images/blood.png">
     <script type="module" src="/src/main.js"></script>
   </head>
   <body>
     <solid-ui-provider>
-      <header><a href="/">Solid Period Tracker</a><solid-ui-account></solid-ui-account></header>
-      <main>
-        <h1>Home Screen Here!</h1>
+      <header class="site-header">
+        <a class="brand" href="/"><img src="/images/blood.png" alt=""><span>Period Tracker<small>A little care, every cycle</small></span></a>
+        <solid-ui-account></solid-ui-account>
+      </header>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="/" aria-current="page">Home</a><a href="/accountData/dashboard.html">Calendar</a><a href="/accountData/editData.html">Period data</a><a href="/accountData/moodLogs.html">Mood</a><a href="/accountData/statistics.html">Statistics</a><a href="/registrationIntro/">Get started</a>
+      </nav>
+      <main class="page-content">
+        <p class="eyebrow">YOUR SPACE</p>
+        <h1>Welcome home</h1>
+        <p class="intro">Find your way around using the navigation above.</p>
         <p data-session-status aria-live="polite"></p>
         <p data-session-error role="alert"></p>
       </main>

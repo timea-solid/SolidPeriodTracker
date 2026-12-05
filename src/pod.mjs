@@ -29,7 +29,7 @@ export function observePod(session, store, status, error, navigate) {
       return;
     }
 
-    status.textContent = 'Checking your Solid Pod...';
+    status.textContent = 'Checking your storage...';
     error.textContent = '';
     try {
       const exists = await hasTrackerContainer(store, webId);
@@ -39,7 +39,7 @@ export function observePod(session, store, status, error, navigate) {
     } catch {
       if (current !== generation) return;
       status.textContent = '';
-      error.textContent = 'Unable to check your Solid Pod. Check your connection and permissions.';
+      error.textContent = 'Unable to check your storage. Check your connection and permissions.';
     }
   }
 

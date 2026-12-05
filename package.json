@@ -13,6 +13,7 @@
     "test": "node --test tests/*.test.cjs"
   },
   "dependencies": {
+    "@picocss/pico": "^2.1.1",
     "rdflib": "^2.4.1",
     "solid-logic": "^6.0.0",
     "solid-ui": "^5.0.1"

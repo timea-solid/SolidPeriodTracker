@@ -1,25 +1,26 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="author" content="Timea Turdean">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Period tracker</title>
+    <title>Registration - Period Tracker</title>
+    <link rel="icon" type="image/png" href="/images/blood.png">
     <script type="module" src="/src/main.js"></script>
 </head>
-<body class="container">
+<body>
     <solid-ui-provider>
-    <header class="header">
-        <div class="header-left">
-            <img class="logo-img" src="/images/solid-emblem.svg" /> 
-        </div>
-        <div class="header-center">
-            <h1 class="title">Lets get started!</h1>
-        </div>
-        <div class="header-right"><solid-ui-account></solid-ui-account></div>
+    <header class="site-header">
+        <a class="brand" href="/"><img src="/images/blood.png" alt=""><span>Period Tracker<small>A little care, every cycle</small></span></a>
+        <solid-ui-account></solid-ui-account>
     </header>
-
-    <div class="main">
+    <nav class="site-nav" aria-label="Main navigation">
+        <a href="/">Home</a><a href="/accountData/dashboard.html">Calendar</a><a href="/accountData/editData.html">Period data</a><a href="/accountData/moodLogs.html">Mood</a><a href="/accountData/statistics.html">Statistics</a><a href="/registrationIntro/" aria-current="page">Get started</a>
+    </nav>
+    <main class="page-content">
+        <p class="eyebrow">LET'S BEGIN</p>
+        <h1>Let's get started</h1>
+        <p class="intro">Start with the dates of your last period.</p>
     
         <p data-session-status aria-live="polite"></p>
         <p data-session-error role="alert"></p>
@@ -27,13 +28,11 @@
 
         <label for="periodStart">On what date did your last period start?</label>
         <input id="periodStart" type="date">
-        <br/>
         <label for="periodEnd">On what date did your last period end?</label>
         <input id="periodEnd" type="date">
-        <br/>
         <button id="newuser-button" type="button" disabled>Start tracking</button>
         
-    </div>
+    </main>
 
     </solid-ui-provider>
 </body>

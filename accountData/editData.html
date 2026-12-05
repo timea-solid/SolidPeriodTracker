@@ -1,34 +1,35 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="description" content="Vanilla Javascript with Solid">
     <meta name="keywords" content="Solid, HTML, CSS, JavaScript">
     <meta name="author" content="Timea Turdean">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Period tracker</title>
+    <title>Period data - Period Tracker</title>
+    <link rel="icon" type="image/png" href="/images/blood.png">
     <script type="module" src="/src/main.js"></script>
 </head>
-<body class="container">
+<body>
     <solid-ui-provider>
-    <header class="header">
-        <div class="header-left">
-            <img class="logo-img" src="/images/solid-emblem.svg" /> 
-        </div>
-        <div class="header-center">
-            <h1 class="title">Hello! I'm a period tracker</h1>
-        </div>
-        <div class="header-right"><solid-ui-account></solid-ui-account></div>
+    <header class="site-header">
+        <a class="brand" href="/"><img src="/images/blood.png" alt=""><span>Period Tracker<small>A little care, every cycle</small></span></a>
+        <solid-ui-account></solid-ui-account>
     </header>
-
-    <div class="main">
+    <nav class="site-nav" aria-label="Main navigation">
+        <a href="/">Home</a><a href="/accountData/dashboard.html">Calendar</a><a href="/accountData/editData.html" aria-current="page">Period data</a><a href="/accountData/moodLogs.html">Mood</a><a href="/accountData/statistics.html">Statistics</a><a href="/registrationIntro/">Get started</a>
+    </nav>
+    <main class="page-content">
+        <p class="eyebrow">YOUR CYCLE</p>
+        <h1>Period data</h1>
+        <p class="intro">A place for your cycle details.</p>
 
         <p data-session-status aria-live="polite"></p>
         <p data-session-error role="alert"></p>
         <p class="notice">Editing data is an unfinished prototype.</p>
-        <a href="/registrationIntro/">Register</a>
+        <a class="primary-link" href="/registrationIntro/">Get started <span aria-hidden="true">→</span></a>
         
-    </div>
+    </main>
 
     </solid-ui-provider>
 </body>

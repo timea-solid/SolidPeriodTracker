@@ -1,16 +1,14 @@
-body {
-    font-family: sans-serif;
-    font-weight: 100;
-    --grey-100: #e4e9f0;
-    --grey-200: #cfd7e3;
-    --grey-300: #b5c0cd;
-    --grey-800: #3e4e63;
+.calendar-month {
+    --grey-100: #f7eeee;
+    --grey-200: #ecdedc;
+    --grey-300: #806b70;
+    --grey-800: #694850;
     --grid-gap: 1px;
     --day-label-size: 20px;
   }
   
-  ol,
-  li {
+  .calendar-month ol,
+  .calendar-month li {
     padding: 0;
     margin: 0;
     list-style: none;
@@ -18,19 +16,26 @@ body {
   
   .calendar-month {
     position: relative;
+    margin-block: 1.5rem;
+    overflow: hidden;
+    border: solid 1px #ecdedc;
+    border-radius: 1rem;
     background-color: var(--grey-200);
-    border: solid 1px var(--grey-200);
   }
   
   .calendar-month-header {
     display: flex;
-    justify-content: space-between;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
     background-color: #fff;
-    padding: 10px;
+    padding: 1rem;
   }
   
   .calendar-month-header-selected-month {
-    font-size: 24px;
+    flex: 1 1 100%;
+    margin: 0;
+    font-size: 1.4rem;
     font-weight: 600;
   }
   
@@ -44,10 +49,17 @@ body {
   .calendar-month-header-selectors > * {
     cursor: pointer;
   }
+
+  .calendar-month-header button {
+    width: auto;
+    margin: 0;
+    padding: 0.45rem 0.7rem;
+    font-size: 0.75rem;
+  }
   
   .day-of-week {
     color: var(--grey-800);
-    font-size: 18px;
+    font-size: 0.8rem;
     background-color: #fff;
     padding-bottom: 5px;
     padding-top: 10px;
@@ -74,7 +86,7 @@ body {
   
   .calendar-day {
     position: relative;
-    min-height: 100px;
+    min-height: clamp(3rem, 8vw, 6rem);
     font-size: 16px;
     background-color: #fff;
     color: var(--grey-800);

@@ -5,7 +5,7 @@ export async function bindSession(authn, session, status, error) {
     if (error) error.textContent = '';
     if (status) {
       status.textContent = loggedIn
-        ? webId ? `You are signed in with WebID: ${webId}` : 'Signed in, but your WebID is unavailable.'
+        ? webId ? 'You are signed in.' : 'Signed in, but your account identity is unavailable.'
         : 'You are not signed in.';
     }
   }
@@ -19,6 +19,6 @@ export async function bindSession(authn, session, status, error) {
     updateSession();
   } catch {
     if (status) status.textContent = 'Session status unavailable.';
-    if (error) error.textContent = 'Unable to restore the Solid session. Please try signing in again.';
+    if (error) error.textContent = 'Unable to restore your session. Please try signing in again.';
   }
 }

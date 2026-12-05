@@ -56,6 +56,8 @@ The registration form does not save data. The dashboard calendar displays dates
 but does not read or predict periods. `newAccount/registration.js` is historical
 prototype code and is not loaded by the application.
 The lint command covers the active application and tests, not that historical file.
+All pages share the same navigation and styling; the calendar remains a date-only
+prototype rather than a prediction or period history.
 
 The offline tests cover calendar boundaries, session display, mocked Pod discovery
 and the no-Inrupt dependency policy. They do not verify a real login, Pod access,
@@ -65,3 +67,5 @@ testing. The files in `data/` remain unchanged.
 
 See the [SolidOS restack plan](docs/requirements/2026-12-04-solidos-restack.md)
 for the scope, constraints and acceptance checks.
+See the [app-wide redesign plan](docs/requirements/2026-12-05-main-page-redesign.md)
+for the design scope and browser acceptance checks.
