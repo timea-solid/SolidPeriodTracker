@@ -116,7 +116,7 @@ test('each page presents its title in the eyebrow without an h1 element', () => 
   }
 });
 
-test('every page includes the creator, project link and copyright in its footer', () => {
+test('every page includes the creator and project link without a copyright notice in its footer', () => {
   for (const page of pages) {
     const html = fs.readFileSync(path.join(appRoot, page), 'utf8');
     const footer = html.match(/<footer\b[^>]*>([\s\S]*?)<\/footer>/)?.[1];
@@ -124,7 +124,7 @@ test('every page includes the creator, project link and copyright in its footer'
     assert.equal([...footer.matchAll(/<p(?:\s|>)/g)].length, 1, `${page}: footer must use one paragraph`);
     assert.match(footer, /Created with .*❤️.* by <a href="https:\/\/timea\.solidcommunity\.net\/">Timea Turdean<\/a>/, page);
     assert.match(footer, /<a href="https:\/\/github\.com\/timea-solid\/SolidPeriodTracker">Source<\/a>/, page);
-    assert.match(footer, /© 2026 Timea Turdean/, page);
+    assert.doesNotMatch(footer, /©|&copy;|&#169;|copyright/i, page);
   }
 });
 
