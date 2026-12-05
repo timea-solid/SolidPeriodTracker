@@ -6,20 +6,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Registration - Period Tracker</title>
     <link rel="icon" type="image/png" href="/images/blood.png">
+    <link rel="stylesheet" href="/src/app.css">
     <script type="module" src="/src/main.js"></script>
 </head>
 <body>
     <solid-ui-provider>
     <header class="site-header">
-        <a class="brand" href="/"><img src="/images/blood.png" alt=""><span>Period Tracker<small>A little care, every cycle</small></span></a>
+        <a class="brand" href="/"><img src="/images/blood.png" width="44" height="44" alt=""><span>Period Tracker<small>A little care, every cycle</small></span></a>
         <solid-ui-account></solid-ui-account>
     </header>
     <nav class="site-nav" aria-label="Main navigation">
         <a href="/">Home</a><a href="/accountData/dashboard.html">Calendar</a><a href="/accountData/editData.html">Period data</a><a href="/accountData/moodLogs.html">Mood</a><a href="/accountData/statistics.html">Statistics</a><a href="/registrationIntro/" aria-current="page">Get started</a>
     </nav>
     <main class="page-content">
-        <p class="eyebrow">LET'S BEGIN</p>
-        <h1>Let's get started</h1>
+        <p class="eyebrow" role="heading" aria-level="1">Let's get started</p>
         <p class="intro">Start with the dates of your last period.</p>
     
         <p data-session-status aria-live="polite"></p>
@@ -34,6 +34,9 @@
         
     </main>
 
+    <footer class="site-footer">
+        <p>Created with <span role="img" aria-label="love">❤️</span> by <a href="https://timea.solidcommunity.net/">Timea Turdean</a> · © 2026 Timea Turdean · <a href="https://github.com/timea-solid/SolidPeriodTracker">Source</a></p>
+    </footer>
     </solid-ui-provider>
 </body>
 </html> 

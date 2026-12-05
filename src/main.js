@@ -1,12 +1,9 @@
 import 'solid-ui/components/provider';
 import 'solid-ui/components/account';
 import 'solid-ui/components/button';
-import 'solid-ui/theme.css';
-import '@picocss/pico/css/pico.pink.min.css';
 import { authn, authSession, store } from 'solid-logic';
 import { observePod } from './pod.mjs';
 import { bindSession } from './session.mjs';
-import './app.css';
 
 const podStatus = document.querySelector('[data-pod-status]');
 const podError = document.querySelector('[data-pod-error]');

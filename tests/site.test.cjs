@@ -67,3 +67,48 @@ test('welcome page and registration prototype retain their available behavior', 
   assert.match(registration, /<button\b[^>]*id="newuser-button"[^>]*disabled/);
   assert.match(registration, /No data will be saved/);
 });
+
+test('pages load styles before rendering and give each app image an initial size', () => {
+  for (const page of pages) {
+    const html = fs.readFileSync(path.join(root, page), 'utf8');
+    const head = html.match(/<head>([\s\S]*?)<\/head>/)?.[1];
+    assert.ok(head, `${page}: missing head`);
+    assert.match(head, /<link rel="stylesheet" href="\/src\/app\.css">/, page);
+    for (const [image] of html.matchAll(/<img\b[^>]*src="\/images\/blood\.png"[^>]*>/g)) {
+      assert.match(image, /\bwidth="\d+"/, `${page}: image needs an initial width`);
+      assert.match(image, /\bheight="\d+"/, `${page}: image needs an initial height`);
+    }
+  }
+});
+
+test('each page presents its title in the eyebrow without an h1 element', () => {
+  const titles = {
+    'index.html': 'Get to know your cycle, at your own pace.',
+    'home/index.html': 'Welcome home',
+    'registrationIntro/index.html': 'Getting started',
+    'accountData/dashboard.html': 'Your calendar',
+    'accountData/editData.html': 'Period data',
+    'accountData/moodLogs.html': 'Your mood',
+    'accountData/statistics.html': 'Statistics',
+    'newAccount/registrationIntro.html': "Let's get started"
+  };
+
+  for (const [page, title] of Object.entries(titles)) {
+    const html = fs.readFileSync(path.join(root, page), 'utf8');
+    assert.doesNotMatch(html, /<h1(?:\s|>)/i, page);
+    const heading = html.match(/<p class="eyebrow" role="heading" aria-level="1">([^<]+)<\/p>/);
+    assert.equal(heading?.[1], title, page);
+  }
+});
+
+test('every page includes the creator, project link and copyright in its footer', () => {
+  for (const page of pages) {
+    const html = fs.readFileSync(path.join(root, page), 'utf8');
+    const footer = html.match(/<footer\b[^>]*>([\s\S]*?)<\/footer>/)?.[1];
+    assert.ok(footer, `${page}: missing footer`);
+    assert.equal([...footer.matchAll(/<p(?:\s|>)/g)].length, 1, `${page}: footer must use one paragraph`);
+    assert.match(footer, /Created with .*❤️.* by <a href="https:\/\/timea\.solidcommunity\.net\/">Timea Turdean<\/a>/, page);
+    assert.match(footer, /<a href="https:\/\/github\.com\/timea-solid\/SolidPeriodTracker">Source<\/a>/, page);
+    assert.match(footer, /© 2026 Timea Turdean/, page);
+  }
+});

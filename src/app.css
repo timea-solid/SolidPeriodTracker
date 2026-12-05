@@ -1,3 +1,6 @@
+@import 'solid-ui/theme.css';
+@import '@picocss/pico/css/pico.pink.min.css';
+
 :root {
   color-scheme: light;
   --pico-font-family: system-ui, -apple-system, sans-serif;
@@ -20,18 +23,24 @@ solid-ui-provider {
 
 .site-header,
 .site-nav,
-.page-content {
+.page-content,
+.site-footer {
   width: min(100% - 3rem, 72rem);
   margin-inline: auto;
 }
 
 .site-header {
-  min-height: 6rem;
+  min-height: 4.5rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding-block: 1rem;
+  padding-block: 0.5rem;
+}
+
+solid-ui-account {
+  --solid-ui-color-primary: var(--pico-primary);
+  --solid-ui-color-tertiary: var(--pico-primary-hover);
 }
 
 .brand {
@@ -64,14 +73,16 @@ solid-ui-provider {
   flex-wrap: wrap;
   justify-content: flex-start;
   gap: 0.35rem;
-  padding-block: 0.75rem;
+  padding-block: 0.3rem;
   border-top: 1px solid #ecdedc;
   border-bottom: 1px solid #ecdedc;
 }
 
 .site-nav a {
-  display: inline-block;
-  padding: 0.55rem 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.35rem 0.75rem;
   border-radius: 999px;
   color: #695157;
   font-size: 0.85rem;
@@ -86,7 +97,19 @@ solid-ui-provider {
 }
 
 .page-content {
-  padding-block: 3rem 5rem;
+  padding-block: 1.25rem 5rem;
+}
+
+.site-footer {
+  padding-block: 1.5rem;
+  border-top: 1px solid #ecdedc;
+  color: #746167;
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.site-footer p {
+  margin: 0;
 }
 
 .page-content h1,
@@ -112,6 +135,12 @@ solid-ui-provider {
   letter-spacing: 0.14em;
 }
 
+.eyebrow[role="heading"] {
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  letter-spacing: 0.01em;
+  line-height: 1.25;
+}
+
 .intro {
   max-width: 32rem;
   color: #746167;
@@ -129,6 +158,7 @@ solid-ui-provider {
 
 .hero-copy {
   padding: clamp(2rem, 5vw, 4.5rem);
+  padding-top: 1.5rem;
 }
 
 .hero-copy .intro {
@@ -250,12 +280,13 @@ solid-ui-provider {
 @media (max-width: 640px) {
   .site-header,
   .site-nav,
-  .page-content {
+  .page-content,
+  .site-footer {
     width: min(100% - 2rem, 72rem);
   }
 
   .site-header {
-    min-height: 5rem;
+    min-height: 4rem;
   }
 
   .site-nav {
@@ -263,12 +294,12 @@ solid-ui-provider {
   }
 
   .site-nav a {
-    padding: 0.5rem 0.65rem;
+    padding: 0.35rem 0.65rem;
     font-size: 0.8rem;
   }
 
   .page-content {
-    padding-block: 2rem 3rem;
+    padding-block: 1rem 3rem;
   }
 
   .hero,
