@@ -5,7 +5,7 @@ documentation and code contributions are welcome.
 
 ## Get started
 
-Install Node.js 20.19+ within 20.x, 22.13+ within 22.x, or 24+. Then clone the repository and run:
+Install Node.js 24 or newer. Then clone the repository and run:
 
 ```bash
 npm ci

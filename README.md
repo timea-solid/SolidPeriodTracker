@@ -35,7 +35,7 @@ Third-party material remains subject to its own terms.
 
 # Getting Started
 The app uses SolidOS web components and `solid-logic` for authentication. Install
-Node.js 20.19+ within 20.x, 22.13+ within 22.x, or 24+, then run:
+Node.js 24 or newer, then run:
 
 ```bash
 npm ci
@@ -51,9 +51,18 @@ It reports access or discovery errors instead of treating them as absence.
 ```bash
 npm test
 npm run lint
+npm run typecheck
 npm run build
 npm start
 ```
+
+Application code, tests and tooling are written in TypeScript. `npm run
+typecheck` checks them without emitting files; the build runs this check before
+Vite bundles the app. Linting uses Neostandard and type-aware TypeScript rules,
+with `tsconfig.test.json` for test files.
+The local `solid-logic` declarations cover only the
+interfaces used here because the installed package does not ship its advertised
+declarations.
 
 `npm start` previews the production build. Production hosting must serve the
 generated `dist/` directory and its subdirectories. Application pages and code
