@@ -112,3 +112,25 @@ test('every page includes the creator, project link and copyright in its footer'
     assert.match(footer, /© 2026 Timea Turdean/, page);
   }
 });
+
+test('every page renders the package version as a release notes link', async () => {
+  const { createServer } = await import('vite');
+  const { version } = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
+  const server = await createServer({
+    root,
+    server: { middlewareMode: true },
+    appType: 'custom',
+    logLevel: 'silent'
+  });
+
+  try {
+    for (const page of pages) {
+      const html = fs.readFileSync(path.join(root, page), 'utf8');
+      const rendered = await server.transformIndexHtml(`/${page}`, html);
+      const footer = rendered.match(/<footer\b[^>]*>([\s\S]*?)<\/footer>/)?.[1];
+      assert.ok(footer?.includes(`<a href="https://github.com/timea-solid/SolidPeriodTracker/releases" aria-label="Release notes for version ${version}">v${version}</a>`), page);
+    }
+  } finally {
+    await server.close();
+  }
+});

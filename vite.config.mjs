@@ -1,7 +1,21 @@
 import { defineConfig } from 'vite';
+import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 export default defineConfig({
+  plugins: [{
+    name: 'app-version',
+    transformIndexHtml: {
+      order: 'pre',
+      handler(html) {
+        const { version } = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8'));
+        if (typeof version !== 'string' || !version) {
+          throw new Error('package.json must contain an application version');
+        }
+        return html.replaceAll('%APP_VERSION%', () => version);
+      }
+    }
+  }],
   build: {
     rollupOptions: {
       input: {

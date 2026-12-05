@@ -14,6 +14,8 @@ Everyone else is welcome to contribute to the project.
 To get started: we invite you to introduce yourself on our [Gitter Channel](https://gitter.im/solid/SolidPeriodTracker). We can find together the best way you can be part of this project.
 If for some reason Gitter does not work for you, let's have a private conversation. Drop me an email at timea.turdean@gmail.com.
 
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the development and submission guide.
+
 # Resources
 * to read for design & features: https://www.vox.com/the-goods/2018/11/13/18079458/menstrual-tracking-surveillance-glow-clue-apple-health
 
@@ -21,6 +23,15 @@ If for some reason Gitter does not work for you, let's have a private conversati
 
 * Blod drop icon made by [srip](https://www.flaticon.com/authors/srip) from [www.flaticon.com](https://www.flaticon.com/);
 * Calendar HTML and JS is based on [cdd-trick.com](https://css-tricks.com/how-to-make-a-monthly-calendar-with-real-data/);
+
+## Security
+
+For private vulnerability reporting, see [SECURITY.md](SECURITY.md).
+
+## License
+
+The project's original code is all rights reserved. See [LICENSE](LICENSE).
+Third-party material remains subject to its own terms.
 
 # Getting Started
 The app uses SolidOS web components and `solid-logic` for authentication. Install
@@ -47,7 +58,8 @@ npm start
 `npm start` previews the production build. Production hosting must serve the
 generated `dist/` directory and its subdirectories. The source HTML files
 correspond to the existing home, registration, dashboard, edit, mood and
-statistics screens.
+statistics screens. The footer displays the version from `package.json` and
+links to the project's GitHub releases.
 
 ## Prototype limitations
 
