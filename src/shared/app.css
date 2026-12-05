@@ -102,6 +102,10 @@ solid-ui-account {
   padding-block: 1.25rem 5rem;
 }
 
+.page-content.home-page {
+  padding-bottom: 0;
+}
+
 .site-footer {
   padding-block: 1.5rem;
   border-top: 1px solid #ecdedc;
@@ -229,7 +233,8 @@ solid-ui-account {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 2rem;
-  padding: 2.5rem 0;
+  margin-bottom: 0;
+  padding: 2.5rem 0 1.25rem;
 }
 
 .welcome-details h2 {
