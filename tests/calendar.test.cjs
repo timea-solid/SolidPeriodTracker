@@ -2,7 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 
 test('calendar grids include adjacent days and handle leap years', async () => {
-  const { calendarDays } = await import('../src/calendar.mjs');
+  const { calendarDays } = await import('../src/calendar/calendar.mjs');
   const days = calendarDays(2024, 2);
 
   assert.equal(days[0].date, '2024-01-29');
@@ -12,7 +12,7 @@ test('calendar grids include adjacent days and handle leap years', async () => {
 });
 
 test('calendar grids start on Monday even when the month starts on Sunday', async () => {
-  const { calendarDays } = await import('../src/calendar.mjs');
+  const { calendarDays } = await import('../src/calendar/calendar.mjs');
   const days = calendarDays(2023, 10);
 
   assert.equal(days[0].date, '2023-09-25');
@@ -49,7 +49,7 @@ test('either calendar moves the consecutive pair and Today resets it', async () 
   };
 
   try {
-    await import('../accountData/calendar.js');
+    await import('../src/calendar/calendar.js');
     const heading = (side) => containers[side].children[0].children[0];
     const month = (year, index) => new originalDate(year, index, 1)
       .toLocaleDateString(undefined, { month: 'long', year: 'numeric' });

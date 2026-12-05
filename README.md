@@ -56,9 +56,12 @@ npm start
 ```
 
 `npm start` previews the production build. Production hosting must serve the
-generated `dist/` directory and its subdirectories. The source HTML files
-correspond to the existing home, registration, dashboard, edit, mood and
-statistics screens. The footer displays the version from `package.json` and
+generated `dist/` directory and its subdirectories. Application pages and code
+are organized by feature under `src/`: calendar, period data, mood, statistics,
+registration and home, with shared setup and account logic in `shared/` and
+`account/`. Public assets remain in `public/`, tests in `tests/`, and vocabulary
+and example data in `data/`. The page URLs reflect the feature folders; old
+URLs are not retained. The footer displays the version from `package.json` and
 links to the project's GitHub releases.
 
 ## Prototype limitations

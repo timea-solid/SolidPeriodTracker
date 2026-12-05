@@ -2,12 +2,14 @@
 <html lang="en" data-theme="light">
 <head>
     <meta charset="UTF-8">
+    <meta name="description" content="Vanilla Javascript with Solid">
+    <meta name="keywords" content="Solid, HTML, CSS, JavaScript">
     <meta name="author" content="Timea Turdean">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Registration - Period Tracker</title>
+    <title>Period data - Period Tracker</title>
     <link rel="icon" type="image/png" href="/images/blood.png">
-    <link rel="stylesheet" href="/src/app.css">
-    <script type="module" src="/src/main.js"></script>
+    <link rel="stylesheet" href="/shared/app.css">
+    <script type="module" src="/shared/main.js"></script>
 </head>
 <body>
     <solid-ui-provider>
@@ -16,21 +18,16 @@
         <solid-ui-account></solid-ui-account>
     </header>
     <nav class="site-nav" aria-label="Main navigation">
-        <a href="/">Home</a><a href="/accountData/dashboard.html">Calendar</a><a href="/accountData/editData.html">Period data</a><a href="/accountData/moodLogs.html">Mood</a><a href="/accountData/statistics.html">Statistics</a><a href="/registrationIntro/" aria-current="page">Get started</a>
+        <a href="/">Home</a><a href="/calendar/">Calendar</a><a href="/period-data/" aria-current="page">Period data</a><a href="/mood/">Mood</a><a href="/statistics/">Statistics</a><a href="/registration/">Get started</a>
     </nav>
     <main class="page-content">
-        <p class="eyebrow" role="heading" aria-level="1">Let's get started</p>
-        <p class="intro">Start with the dates of your last period.</p>
-    
+        <p class="eyebrow" role="heading" aria-level="1">Period data</p>
+        <p class="intro">A place for your cycle details.</p>
+
         <p data-session-status aria-live="polite"></p>
         <p data-session-error role="alert"></p>
-        <p class="notice">Registration is an unfinished prototype. No data will be saved.</p>
-
-        <label for="periodStart">On what date did your last period start?</label>
-        <input id="periodStart" type="date">
-        <label for="periodEnd">On what date did your last period end?</label>
-        <input id="periodEnd" type="date">
-        <button id="newuser-button" type="button" disabled>Start tracking</button>
+        <p class="notice">Editing data is an unfinished prototype.</p>
+        <a class="primary-link" href="/registration/">Get started <span aria-hidden="true">→</span></a>
         
     </main>
 

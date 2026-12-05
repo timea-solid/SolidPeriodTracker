@@ -1,4 +1,4 @@
-import { calendarDays } from '../src/calendar.mjs';
+import { calendarDays } from './calendar.mjs';
 
 const weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 const today = new Date();

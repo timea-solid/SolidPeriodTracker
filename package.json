@@ -9,7 +9,7 @@
     "dev": "vite",
     "build": "vite build",
     "start": "vite preview",
-    "lint": "eslint src accountData/calendar.js tests vite.config.mjs eslint.config.mjs --ext .js,.mjs,.cjs",
+    "lint": "eslint src tests vite.config.mjs eslint.config.mjs --ext .js,.mjs,.cjs",
     "test": "node --test tests/*.test.cjs"
   },
   "dependencies": {

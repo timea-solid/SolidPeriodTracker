@@ -1,8 +1,14 @@
 import { defineConfig } from 'vite';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const projectRoot = fileURLToPath(new URL('.', import.meta.url));
+const appRoot = resolve(projectRoot, 'src');
 
 export default defineConfig({
+  root: appRoot,
+  publicDir: resolve(projectRoot, 'public'),
   plugins: [{
     name: 'app-version',
     transformIndexHtml: {
@@ -17,16 +23,18 @@ export default defineConfig({
     }
   }],
   build: {
+    outDir: resolve(projectRoot, 'dist'),
+    emptyOutDir: true,
     rollupOptions: {
       input: {
-        index: resolve('index.html'),
-        home: resolve('home/index.html'),
-        registration: resolve('registrationIntro/index.html'),
-        dashboard: resolve('accountData/dashboard.html'),
-        edit: resolve('accountData/editData.html'),
-        mood: resolve('accountData/moodLogs.html'),
-        statistics: resolve('accountData/statistics.html'),
-        registrationPrototype: resolve('newAccount/registrationIntro.html')
+        index: resolve(appRoot, 'index.html'),
+        home: resolve(appRoot, 'home/index.html'),
+        registration: resolve(appRoot, 'registration/index.html'),
+        dashboard: resolve(appRoot, 'calendar/index.html'),
+        edit: resolve(appRoot, 'period-data/index.html'),
+        mood: resolve(appRoot, 'mood/index.html'),
+        statistics: resolve(appRoot, 'statistics/index.html'),
+        registrationPrototype: resolve(appRoot, 'registration/prototype.html')
       }
     }
   }

@@ -2,7 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 
 test('session display follows restore, identity changes and logout without revealing WebIDs', async () => {
-  const { bindSession } = await import('../src/session.mjs');
+  const { bindSession } = await import('../src/account/session.mjs');
   const handlers = {};
   const session = {
     isActive: true,
@@ -26,7 +26,7 @@ test('session display follows restore, identity changes and logout without revea
 });
 
 test('session restoration errors are visible without revealing exception details', async () => {
-  const { bindSession } = await import('../src/session.mjs');
+  const { bindSession } = await import('../src/account/session.mjs');
   const handlers = {};
   const status = { textContent: '' };
   const error = { textContent: '' };
