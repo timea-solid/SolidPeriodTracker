@@ -82,3 +82,6 @@ The implementation is successful if:
 - Prefer clear, maintainable structure over framework-heavy complexity.
 - For now, focus on the web app and Solid interaction.
 - Treat the Java backend as a future layer, not the starting point.
+
+# Resources
+* to read for design & features: https://www.vox.com/the-goods/2018/11/13/18079458/menstrual-tracking-surveillance-glow-clue-apple-health
