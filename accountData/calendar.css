@@ -1,4 +1,11 @@
-.calendar-month {
+.calendars {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    margin-block: 1.5rem;
+  }
+
+  .calendar-month {
     --grey-100: #f7eeee;
     --grey-200: #ecdedc;
     --grey-300: #806b70;
@@ -16,7 +23,10 @@
   
   .calendar-month {
     position: relative;
-    margin-block: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    margin: 0;
     overflow: hidden;
     border: solid 1px #ecdedc;
     border-radius: 1rem;
@@ -77,8 +87,9 @@
   }
   
   .days-grid {
-    height: 100%;
+    flex: 1;
     position: relative;
+    grid-auto-rows: 1fr;
     grid-column-gap: var(--grid-gap);
     grid-row-gap: var(--grid-gap);
     border-top: solid 1px var(--grey-200);
@@ -86,7 +97,7 @@
   
   .calendar-day {
     position: relative;
-    min-height: clamp(3rem, 8vw, 6rem);
+    min-height: clamp(2.5rem, 5vw, 4rem);
     font-size: 16px;
     background-color: #fff;
     color: var(--grey-800);
@@ -116,5 +127,11 @@
     color: #fff;
     border-radius: 9999px;
     background-color: var(--grey-800);
+  }
+
+  @media (max-width: 760px) {
+    .calendars {
+      grid-template-columns: 1fr;
+    }
   }
   

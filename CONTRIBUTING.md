@@ -47,9 +47,7 @@ for the applicable restrictions and GitHub-related permissions.
 The intention is for copyright in contributed code to be assigned to Timea
 Turdean, with all rights reserved. You may be asked to sign a copyright
 assignment agreement before your contribution is merged. An assignment can
-transfer ownership rights, subject to its terms and applicable law; submitting
-or merging a pull request alone does not establish that transfer.
+transfer ownership rights, subject to its terms and applicable law; submitting or merging a pull request alone does not establish that transfer.
 
 Before submitting a contribution, make sure you have the rights needed to
-share it and, if requested, assign it. Third-party material remains subject to
-its own license.
+share it and, if requested, assign it. Third-party material remains subject to its own license.

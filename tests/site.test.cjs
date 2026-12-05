@@ -68,6 +68,11 @@ test('welcome page and registration prototype retain their available behavior', 
   assert.match(registration, /No data will be saved/);
 });
 
+test('dashboard keeps both calendar containers together', () => {
+  const dashboard = fs.readFileSync(path.join(root, 'accountData/dashboard.html'), 'utf8');
+  assert.match(dashboard, /<div class="calendars">\s*<div id="current-calendar"><\/div>\s*<div id="next-calendar"><\/div>\s*<\/div>/);
+});
+
 test('pages load styles before rendering and give each app image an initial size', () => {
   for (const page of pages) {
     const html = fs.readFileSync(path.join(root, page), 'utf8');

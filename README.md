@@ -65,11 +65,10 @@ links to the project's GitHub releases.
 
 Registration, editing, mood logging and statistics remain unfinished prototypes.
 The registration form does not save data. The dashboard calendar displays dates
-but does not read or predict periods. `newAccount/registration.js` is historical
-prototype code and is not loaded by the application.
-The lint command covers the active application and tests, not that historical file.
+but does not read or predict periods.
 All pages share the same navigation and styling; the calendar remains a date-only
-prototype rather than a prediction or period history.
+prototype rather than a prediction or period history. Its month controls move
+both calendars together, and Today returns to the current and next month.
 
 The offline tests cover calendar boundaries, session display, mocked Pod discovery
 and the no-Inrupt dependency policy. They do not verify a real login, Pod access,
