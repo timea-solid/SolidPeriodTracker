@@ -97,6 +97,14 @@ await test('pages load styles before rendering and give each app image an initia
   }
 })
 
+await test('account menu hover and selection use account-scoped theme colors', () => {
+  const css = fs.readFileSync(path.join(appRoot, 'shared/app.css'), 'utf8')
+  const accountStyles = css.match(/solid-ui-account\s*\{([^}]*)\}/)?.[1]
+  assert.ok(accountStyles, 'missing account styles')
+  assert.match(accountStyles, /--solid-ui-color-primary-hover:\s*[^;]+;/)
+  assert.match(accountStyles, /--solid-ui-color-primary-selected:\s*[^;]+;/)
+})
+
 await test('each page presents its title in the eyebrow without an h1 element', () => {
   const titles = {
     'index.html': 'Get to know your cycle, at your own pace.',

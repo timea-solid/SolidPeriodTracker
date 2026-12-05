@@ -41,6 +41,8 @@ solid-ui-provider {
 solid-ui-account {
   --solid-ui-color-primary: var(--pico-primary);
   --solid-ui-color-tertiary: var(--pico-primary-hover);
+  --solid-ui-color-primary-hover: #f5e4e6;
+  --solid-ui-color-primary-selected: #ecd1d6;
 }
 
 .brand {
