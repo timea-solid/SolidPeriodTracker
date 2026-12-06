@@ -4,5 +4,5 @@ declare module 'solid-logic' {
   export const authSession: import('./account/session.ts').Session & {
     authFetch(input: string, init?: RequestInit): Promise<Response>;
   }
-  export const store: import('./account/pod.ts').TrackerStore
+  export const store: import('./shared/solid/pod.ts').TrackerStore
 }

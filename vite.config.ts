@@ -5,24 +5,25 @@ import { fileURLToPath } from 'node:url'
 
 const projectRoot = fileURLToPath(new URL('.', import.meta.url))
 const appRoot = resolve(projectRoot, 'src')
+const manifest: unknown = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8'))
+if (!manifest || typeof manifest !== 'object' || !('version' in manifest) ||
+    typeof manifest.version !== 'string' || !manifest.version) {
+  throw new Error('package.json must contain an application version')
+}
+const { version } = manifest
 
 export default defineConfig({
   root: appRoot,
   appType: 'mpa',
   publicDir: resolve(projectRoot, 'public'),
+  define: {
+    __APP_VERSION__: JSON.stringify(version)
+  },
   plugins: [{
     name: 'app-version',
     transformIndexHtml: {
       order: 'pre',
-      handler (html) {
-        const manifest: unknown = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8'))
-        if (!manifest || typeof manifest !== 'object' || !('version' in manifest) ||
-            typeof manifest.version !== 'string' || !manifest.version) {
-          throw new Error('package.json must contain an application version')
-        }
-        const { version } = manifest
-        return html.replaceAll('%APP_VERSION%', () => version)
-      }
+      handler: (html) => html.replaceAll('%APP_VERSION%', () => version)
     }
   }],
   build: {

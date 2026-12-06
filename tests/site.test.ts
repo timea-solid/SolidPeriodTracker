@@ -159,6 +159,8 @@ await test('Predict navigation and page content are hidden until the session is 
   assert.match(css, /\.site-nav a\[href="\/calendar\/"\]:not\(\[data-session-visible\]\)/)
   assert.match(calendar, /data-session-error role="alert"[\s\S]*<div data-predict-content hidden>[\s\S]*Your calendar/)
   assert.match(main, /observePredictAccess\(authSession/)
+  assert.match(main, /isRegistered: \(\) => registrationConfirmed/)
+  assert.match(main, /predictPage: !!predictContent/)
   assert.match(main, /window\.location\.assign\('\/'\)/)
 })
 

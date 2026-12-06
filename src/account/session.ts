@@ -25,6 +25,7 @@ export type StatusElement = Pick<Node, 'textContent'>
 export function observePredictAccess (
   session: Session,
   options: {
+    isRegistered(): boolean;
     setMenuVisible(visible: boolean): void;
     setContentVisible(visible: boolean): void;
     navigateToHome(): void;
@@ -35,7 +36,7 @@ export function observePredictAccess (
   function update (available: boolean) {
     checked = true
     const loggedIn = session.isActive ?? session.info?.isLoggedIn
-    const visible = available && loggedIn === true
+    const visible = available && loggedIn === true && options.isRegistered()
     options.setMenuVisible(visible)
     options.setContentVisible(visible)
     if (available && loggedIn === false) options.navigateToHome()

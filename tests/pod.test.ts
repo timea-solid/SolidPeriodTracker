@@ -2,9 +2,20 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import * as rdf from 'rdflib'
-import { observeRegistration } from '../src/account/pod.ts'
-import type { TrackerStore } from '../src/account/pod.ts'
+import { observeRegistration } from '../src/account/registration-observer.ts'
+import {
+  PERIOD_TRACKER_CONTAINER_PATH,
+  VOCABULARY_URL,
+  VOCABULARY_VERSION
+} from '../src/data/SolidPeriodTrackerVocabulary.js'
+import { dcterms, owl, schema } from '../src/data/prefixes.js'
+import type { TrackerStore } from '../src/shared/solid/pod.ts'
 import type { Session, SessionEvent, StatusElement } from '../src/account/session.ts'
+
+const packageManifest = JSON.parse(fs.readFileSync(new URL('../package.json', import.meta.url), 'utf8')) as { version: string }
+const applicationVersion = packageManifest.version
+const applicationIri = 'https://solidperiodtracker.github.io/'
+Object.assign(globalThis, { __APP_VERSION__: applicationVersion })
 
 const webId = 'https://example.test/profile/card#me'
 const pod = 'https://example.test/'
@@ -53,15 +64,26 @@ function observePodForTest (session: Session, store: TrackerStore, status: Statu
   }).check
 }
 
+await test('vocabulary constants match the static Turtle resources', () => {
+  const vocabulary = fs.readFileSync(new URL('../data/SolidPeriodTrackerVocabulary.ttl', import.meta.url), 'utf8')
+  const example = fs.readFileSync(new URL('../data/example-PeriodData.ttl', import.meta.url), 'utf8')
+
+  assert.equal(PERIOD_TRACKER_CONTAINER_PATH, 'apps/PeriodTracker/')
+  assert.ok(vocabulary.includes(`<${VOCABULARY_URL}> a owl:Ontology;`))
+  assert.ok(vocabulary.includes(`owl:versionInfo "${VOCABULARY_VERSION}"`))
+  assert.ok(vocabulary.includes(`app:baseUrl "${VOCABULARY_URL}"`))
+  assert.ok(example.includes(`@prefix pt: <${VOCABULARY_URL}#> .`))
+})
+
 await test('Pod discovery detects the existing PeriodTracker container without writes', async () => {
-  const { hasTrackerContainer } = await import('../src/account/pod.ts')
+  const { hasTrackerContainer } = await import('../src/shared/solid/pod.ts')
   const { store, loaded } = fixture([`${pod}apps/PeriodTracker/`])
   assert.equal(await hasTrackerContainer(store, webId), true)
   assert.deepEqual(loaded, [webId, pod, `${pod}apps/`])
 })
 
 await test('Pod discovery ignores legacy container paths', async () => {
-  const { hasTrackerContainer } = await import('../src/account/pod.ts')
+  const { hasTrackerContainer } = await import('../src/shared/solid/pod.ts')
   const { store, graph } = fixture([`${pod}apps/periodTracker/`, `${pod}apps/periodtracker/`])
   graph.add(rdf.sym(pod), rdf.sym('http://www.w3.org/ns/ldp#contains'), rdf.sym(`${pod}app/`), rdf.sym(pod))
   graph.add(rdf.sym(`${pod}app/`), rdf.sym('http://www.w3.org/ns/ldp#contains'), rdf.sym(`${pod}app/periodTracker/`), rdf.sym(`${pod}app/`))
@@ -69,7 +91,7 @@ await test('Pod discovery ignores legacy container paths', async () => {
 })
 
 await test('Pod discovery distinguishes a missing container from inaccessible storage', async () => {
-  const { hasTrackerContainer } = await import('../src/account/pod.ts')
+  const { hasTrackerContainer } = await import('../src/shared/solid/pod.ts')
   const { store } = fixture([])
   assert.equal(await hasTrackerContainer(store, webId), false)
 
@@ -83,7 +105,7 @@ await test('Pod discovery distinguishes a missing container from inaccessible st
 })
 
 await test('Pod discovery ignores claims from unrelated RDF documents', async () => {
-  const { hasTrackerContainer } = await import('../src/account/pod.ts')
+  const { hasTrackerContainer } = await import('../src/shared/solid/pod.ts')
   const { store, graph } = fixture([])
   const unrelated = rdf.sym('https://unrelated.example.test/data')
   graph.add(rdf.sym(webId), rdf.sym('http://www.w3.org/ns/pim/space#storage'), rdf.sym('https://other.example.test/'), unrelated)
@@ -133,6 +155,67 @@ await test('a missing tracker container redirects after login', async () => {
   assert.equal(navigated, true)
 })
 
+await test('an authenticated unregistered Predict visit redirects to Get started', async () => {
+  const { store } = fixture([])
+  const session = {
+    isActive: true,
+    webId,
+    events: { on () {} },
+    authFetch: () => Promise.resolve(new Response(null, { status: 404 }))
+  }
+  const status = { textContent: '' }
+  const error = { textContent: '' }
+  let contentVisible = true
+  let destination = ''
+  const { check } = observeRegistration(session, store, status, error, {
+    registrationPage: false,
+    homePage: false,
+    protectedPage: false,
+    predictPage: true,
+    redirectMissingOnLogin: false,
+    setContentVisible (visible) { contentVisible = visible },
+    setMenuVisible () {},
+    setRegistered () {},
+    navigateToRegistration () { destination = '/registration/' },
+    navigateToPredict () {}
+  })
+
+  await check()
+  assert.equal(contentVisible, false)
+  assert.equal(destination, '/registration/')
+})
+
+await test('an authenticated Predict visit stays hidden without redirect when Pod status is unknown', async () => {
+  const { store } = fixture([`${pod}apps/PeriodTracker/`])
+  const session = {
+    isActive: true,
+    webId,
+    events: { on () {} },
+    authFetch: () => Promise.resolve(new Response(null, { status: 403 }))
+  }
+  const status = { textContent: '' }
+  const error = { textContent: '' }
+  let contentVisible = true
+  let destination = ''
+  const { check } = observeRegistration(session, store, status, error, {
+    registrationPage: false,
+    homePage: false,
+    protectedPage: false,
+    predictPage: true,
+    redirectMissingOnLogin: false,
+    setContentVisible (visible) { contentVisible = visible },
+    setMenuVisible () {},
+    setRegistered () {},
+    navigateToRegistration () { destination = '/registration/' },
+    navigateToPredict () {}
+  })
+
+  await check()
+  assert.equal(contentVisible, false)
+  assert.match(error.textContent, /Unable to check your storage/)
+  assert.equal(destination, '')
+})
+
 await test('an in-flight Pod check cannot redirect after logout', async () => {
   const { store } = fixture([])
   const handlers: Partial<Record<SessionEvent, () => void>> = {}
@@ -173,23 +256,25 @@ await test('unexpected errors from event-driven checks are reported', async (con
 })
 
 await test('registration profile prefers the WebID nickname and lists only its storage', async () => {
-  const { loadRegistrationProfile } = await import('../src/registration/registration.ts')
+  const { loadWebIdProfile } = await import('../src/shared/solid/webid.ts')
   const { store, graph } = fixture([])
   const profile = rdf.sym(webId.split('#')[0])
   graph.add(rdf.sym(webId), rdf.sym('http://www.w3.org/2006/vcard/ns#fn'), rdf.literal('Example Name'), profile)
   graph.add(rdf.sym(webId), rdf.sym('http://www.w3.org/2006/vcard/ns#nickname'), rdf.literal('Example'), profile)
-  const result = await loadRegistrationProfile(store, webId)
+  const result = await loadWebIdProfile(store, webId)
   assert.equal(result.name, 'Example')
   assert.deepEqual(result.storages, [pod])
 })
 
 await test('registration uses authenticated conditional writes and reads back RDF metadata', async () => {
-  const { registerPod } = await import('../src/registration/registration.ts')
+  const { registerPod } = await import('../src/shared/solid/pod.ts')
   const resources = new Map<string, string>([
     [pod, ''],
     [`${pod}app/`, 'legacy container'],
     [`${pod}app/periodTracker/`, 'legacy tracker data']
   ])
+  const trackerContainer = new URL(PERIOD_TRACKER_CONTAINER_PATH, pod).href
+  const appContainer = new URL('../', trackerContainer).href
   const calls: Array<{ url: string; method: string }> = []
   const fetch = (input: string, init?: RequestInit): Promise<Response> => {
     const method = init?.method ?? 'GET'
@@ -204,15 +289,22 @@ await test('registration uses authenticated conditional writes and reads back RD
     return Promise.resolve(new Response(null, { status: 201 }))
   }
   assert.equal(await registerPod(pod, fetch, () => {}, new Date('2026-12-06T14:00:00.000Z')), 'created')
-  assert.ok(resources.has(`${pod}apps/`))
-  assert.ok(resources.has(`${pod}apps/PeriodTracker/`))
-  const metadataPath = `${pod}apps/PeriodTracker/registration.ttl`
+  assert.ok(resources.has(appContainer))
+  assert.ok(resources.has(trackerContainer))
+  const metadataPath = new URL('registration.ttl', trackerContainer).href
   assert.deepEqual([...resources.keys()].filter((url) => url.endsWith('.ttl')), [metadataPath])
   const metadata = resources.get(metadataPath)
   assert.ok(metadata)
-  assert.match(metadata, /2026-12-06T14:00:00\.000Z/)
-  assert.match(metadata, /1\.0\.0/)
-  assert.match(metadata, /https:\/\/timea\.solidcommunity\.net\/apps\/PeriodTracker\/data\/PeriodTrackerVocabulary\.ttl/)
+  const metadataGraph = rdf.graph()
+  rdf.parse(metadata, metadataGraph, metadataPath, 'text/turtle')
+  const marker = rdf.sym(metadataPath)
+  const application = rdf.sym(applicationIri)
+  assert.equal(metadataGraph.any(marker, rdf.sym(dcterms + 'created'))?.value, '2026-12-06T14:00:00.000Z')
+  assert.equal(metadataGraph.any(marker, rdf.sym(dcterms + 'conformsTo')), null)
+  assert.equal(metadataGraph.any(marker, rdf.sym(owl + 'versionInfo')), null)
+  assert.equal(metadataGraph.any(application, rdf.sym(dcterms + 'conformsTo'))?.value, VOCABULARY_URL)
+  assert.equal(metadataGraph.any(application, rdf.sym(owl + 'versionInfo'))?.value, VOCABULARY_VERSION)
+  assert.equal(metadataGraph.any(application, rdf.sym(schema + 'softwareVersion'))?.value, applicationVersion)
   assert.equal(resources.get(`${pod}app/periodTracker/`), 'legacy tracker data')
   assert.ok(calls.every(({ url }) => !url.startsWith(`${pod}app/`)))
   const vocabulary = fs.readFileSync(new URL('../data/SolidPeriodTrackerVocabulary.ttl', import.meta.url), 'utf8')
@@ -229,7 +321,7 @@ await test('registration uses authenticated conditional writes and reads back RD
 })
 
 await test('registration marker discovery distinguishes missing and inaccessible files', async () => {
-  const { hasTrackerRegistration } = await import('../src/account/pod.ts')
+  const { hasTrackerRegistration } = await import('../src/shared/solid/pod.ts')
   const { store } = fixture([`${pod}apps/PeriodTracker/`])
   let marker = ''
   const found = await hasTrackerRegistration(store, webId, (url) => {
@@ -243,7 +335,7 @@ await test('registration marker discovery distinguishes missing and inaccessible
 })
 
 await test('registration marker discovery checks each advertised storage', async () => {
-  const { hasTrackerRegistration } = await import('../src/account/pod.ts')
+  const { hasTrackerRegistration } = await import('../src/shared/solid/pod.ts')
   const { store, graph } = fixture([`${pod}apps/PeriodTracker/`])
   const second = 'https://second.example.test/'
   graph.add(rdf.sym(webId), rdf.sym('http://www.w3.org/ns/pim/space#storage'), rdf.sym(pod), rdf.sym(webId.split('#')[0]))
@@ -265,7 +357,7 @@ await test('registration marker discovery checks each advertised storage', async
 })
 
 await test('registration does not accept an unreadable concurrently created marker', async () => {
-  const { registerPod } = await import('../src/registration/registration.ts')
+  const { registerPod } = await import('../src/shared/solid/pod.ts')
   await assert.rejects(registerPod(pod, (url, init) => {
     if (init?.method === 'PUT') return Promise.resolve(new Response(null, { status: 412 }))
     return Promise.resolve(new Response(null, { status: url.endsWith('registration.ttl') ? 403 : 200 }))
@@ -273,7 +365,7 @@ await test('registration does not accept an unreadable concurrently created mark
 })
 
 await test('registration observer redirects on login or Get started without exposing stale content', async () => {
-  const { observeRegistration } = await import('../src/account/pod.ts')
+  const { observeRegistration } = await import('../src/account/registration-observer.ts')
   const { store } = fixture([`${pod}apps/PeriodTracker/`])
   const handlers: Partial<Record<SessionEvent, () => void>> = {}
   let resolveFetch: ((response: Response) => void) | undefined
@@ -355,7 +447,7 @@ await test('registration observer redirects on login or Get started without expo
 })
 
 await test('registration observer handles login, missing markers, and access errors', async () => {
-  const { observeRegistration } = await import('../src/account/pod.ts')
+  const { observeRegistration } = await import('../src/account/registration-observer.ts')
   const { store } = fixture([`${pod}apps/PeriodTracker/`])
   const handlers: Partial<Record<SessionEvent, () => void>> = {}
   let markerStatus = 200
@@ -645,27 +737,27 @@ await test('Home stays available only when registration is absent', async () => 
 })
 
 await test('registration falls back to full name and rejects missing storage', async () => {
-  const { loadRegistrationProfile } = await import('../src/registration/registration.ts')
+  const { loadWebIdProfile } = await import('../src/shared/solid/webid.ts')
   const { store, graph } = fixture([])
   graph.add(rdf.sym(webId), rdf.sym('http://www.w3.org/2006/vcard/ns#fn'), rdf.literal('Example Name'), rdf.sym(webId.split('#')[0]))
-  const result = await loadRegistrationProfile(store, webId)
+  const result = await loadWebIdProfile(store, webId)
   assert.equal(result.name, 'Example Name')
   const { store: missing } = fixture([])
   missing.fetcher = { async load () {} }
-  await assert.rejects(loadRegistrationProfile(missing, webId), /No Solid storage/)
+  await assert.rejects(loadWebIdProfile(missing, webId), /No Solid storage/)
 })
 
 await test('registration profile offers all advertised storages and a neutral welcome without a name', async () => {
-  const { loadRegistrationProfile } = await import('../src/registration/registration.ts')
+  const { loadWebIdProfile } = await import('../src/shared/solid/webid.ts')
   const { store, graph } = fixture([])
   graph.add(rdf.sym(webId), rdf.sym('http://www.w3.org/ns/pim/space#storage'), rdf.sym('https://second.example.test/'), rdf.sym(webId.split('#')[0]))
-  const result = await loadRegistrationProfile(store, webId)
+  const result = await loadWebIdProfile(store, webId)
   assert.equal(result.name, null)
   assert.deepEqual(new Set(result.storages), new Set([pod, 'https://second.example.test/']))
 })
 
 await test('registration stops on denied access and changed session without further writes', async () => {
-  const { registerPod } = await import('../src/registration/registration.ts')
+  const { registerPod } = await import('../src/shared/solid/pod.ts')
   let calls = 0
   await assert.rejects(registerPod(pod, () => {
     calls++
@@ -684,7 +776,7 @@ await test('registration stops on denied access and changed session without furt
 })
 
 await test('registration verifies write access even when the containers already exist', async () => {
-  const { registerPod } = await import('../src/registration/registration.ts')
+  const { registerPod } = await import('../src/shared/solid/pod.ts')
   let writes = 0
   await assert.rejects(registerPod(pod, (_url, init) => {
     if (init?.method === 'PUT') {
@@ -697,7 +789,7 @@ await test('registration verifies write access even when the containers already 
 })
 
 await test('registration handles concurrently created containers and rejects bad readback', async () => {
-  const { registerPod } = await import('../src/registration/registration.ts')
+  const { registerPod } = await import('../src/shared/solid/pod.ts')
   let containerRaces = 0
   await assert.rejects(registerPod(pod, (url, init) => {
     if (init?.method === 'PUT' && url.endsWith('/')) {
@@ -709,6 +801,26 @@ await test('registration handles concurrently created containers and rejects bad
     return Promise.resolve(new Response('invalid RDF', { status: 200 }))
   }, () => {}))
   assert.equal(containerRaces, 2)
+})
+
+await test('registration rejects a mismatched application version on readback', async () => {
+  const { registerPod } = await import('../src/shared/solid/pod.ts')
+  let metadata = ''
+  const fetch = (url: string, init?: RequestInit): Promise<Response> => {
+    if (init?.method === 'PUT' && url.endsWith('/')) return Promise.resolve(new Response(null, { status: 201 }))
+    if (init?.method === 'PUT') {
+      assert.ok(typeof init.body === 'string')
+      metadata = init.body
+      return Promise.resolve(new Response(null, { status: 201 }))
+    }
+    if (url.endsWith('/')) return Promise.resolve(new Response('', { status: 200 }))
+    const tampered = metadata.replace(
+      `  schema:softwareVersion "${applicationVersion}" .`,
+      '  schema:softwareVersion "incorrect" .'
+    )
+    return Promise.resolve(new Response(tampered, { status: 200 }))
+  }
+  await assert.rejects(registerPod(pod, fetch, () => {}), /registration metadata could not be verified/)
 })
 
 await test('registration dialog requires consent and reports registration errors', async (context) => {

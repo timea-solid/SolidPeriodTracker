@@ -2,7 +2,7 @@ import 'solid-ui/components/provider'
 import 'solid-ui/components/account'
 import 'solid-ui/components/button'
 import { authn, authSession, store } from 'solid-logic'
-import { observeRegistration } from '../account/pod.ts'
+import { observeRegistration } from '../account/registration-observer.ts'
 import { bindSession, observeLogoutRedirect, observePredictAccess } from '../account/session.ts'
 import { bindRegistrationDialog } from '../registration/dialog.ts'
 
@@ -32,6 +32,7 @@ const registeredMenus = document.querySelectorAll<HTMLElement>('.site-nav a[href
 const registrationViews = document.querySelectorAll<HTMLElement>('[data-registration-audience]')
 let sessionChecked = false
 let sessionAvailable = false
+let registrationConfirmed = false
 
 function updateRegistrationViews () {
   if (!sessionChecked) return
@@ -49,10 +50,18 @@ for (const event of ['login', 'logout', 'sessionRestore', 'sessionChange'] as co
   })
 }
 
+const predictAccess = observePredictAccess(authSession, {
+  isRegistered: () => registrationConfirmed,
+  setMenuVisible: (visible) => predictMenu?.toggleAttribute('data-session-visible', visible),
+  setContentVisible: (visible) => { if (predictContent) predictContent.hidden = !visible },
+  navigateToHome: () => { if (predictContent) window.location.assign('/') }
+})
+
 const registration = observeRegistration(authSession, store, podStatus, podError, {
   registrationPage: !!registrationContent,
   homePage: !!homeContent,
   protectedPage,
+  predictPage: !!predictContent,
   redirectMissingOnLogin: !!existingPodStatus && !registrationContent,
   setContentVisible (visible) {
     if (registrationContent) registrationContent.hidden = !visible || !sessionChecked
@@ -63,8 +72,10 @@ const registration = observeRegistration(authSession, store, podStatus, podError
     homeMenu?.toggleAttribute('data-registration-visible', visible && sessionChecked && sessionAvailable)
   },
   setRegistered (registered) {
+    registrationConfirmed = registered
     for (const menu of registeredMenus) menu.toggleAttribute('data-registered-visible', registered && sessionChecked && sessionAvailable)
     if (registeredContent) registeredContent.hidden = !registered || !sessionChecked || !sessionAvailable
+    predictAccess.update(sessionAvailable)
   },
   navigateToRegistration: () => {
     if (!protectedPage || (sessionChecked && sessionAvailable)) window.location.assign('/registration/')
@@ -83,11 +94,6 @@ const sessionInitialization = bindSession(
   document.querySelector('[data-session-status]'),
   sessionError
 )
-const predictAccess = observePredictAccess(authSession, {
-  setMenuVisible: (visible) => predictMenu?.toggleAttribute('data-session-visible', visible),
-  setContentVisible: (visible) => { if (predictContent) predictContent.hidden = !visible },
-  navigateToHome: () => { if (predictContent) window.location.assign('/') }
-})
 observeLogoutRedirect(authSession, {
   getPath: () => window.location.pathname,
   navigateToHome: () => window.location.replace('/')

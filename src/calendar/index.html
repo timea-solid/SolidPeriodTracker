@@ -20,60 +20,62 @@
         <a href="/">Home</a><a href="/calendar/" aria-current="page">Predict</a><a href="/period-data/">Period data</a><a href="/mood/">Mood</a><a href="/registration/">Get started</a>
       </nav>
       <main class="page-content">
-        <p class="eyebrow" role="heading" aria-level="1">Your calendar</p>
-        <p class="intro">Check your next periods free and safe.</p>
         <p data-session-error role="alert"></p>
-        <div class="calendars">
-          <form id="cycle-form" class="cycle-card" novalidate autocomplete="off" aria-labelledby="cycle-title">
-            <div class="cycle-card-heading">
-              <span class="cycle-icon" aria-hidden="true"><img src="/images/blood.png" width="32" height="32" alt=""></span>
-              <div>
-                <h2 id="cycle-title">Predict your period</h2>
-                <p>Your details are only used for this preview.</p>
-              </div>
-            </div>
-            <label for="period-start">When did your last period start?</label>
-            <input id="period-start" type="date" required aria-describedby="cycle-privacy">
-            <div class="cycle-lengths">
-              <div class="cycle-length-field">
-                <label for="cycle-length">Cycle length</label>
-                <div class="cycle-number-control">
-                  <button id="cycle-length-decrease" type="button" aria-label="Decrease cycle length" aria-controls="cycle-length">−</button>
-                  <input id="cycle-length" type="number" min="1" step="1" value="28" required aria-describedby="cycle-length-unit">
-                  <button id="cycle-length-increase" type="button" aria-label="Increase cycle length" aria-controls="cycle-length">+</button>
+        <div data-predict-content hidden>
+          <p class="eyebrow" role="heading" aria-level="1">Your calendar</p>
+          <p class="intro">Check your next periods free and safe.</p>
+          <div class="calendars">
+            <form id="cycle-form" class="cycle-card" novalidate autocomplete="off" aria-labelledby="cycle-title">
+              <div class="cycle-card-heading">
+                <span class="cycle-icon" aria-hidden="true"><img src="/images/blood.png" width="32" height="32" alt=""></span>
+                <div>
+                  <h2 id="cycle-title">Predict your period</h2>
+                  <p>Your details are only used for this preview.</p>
                 </div>
-                <small id="cycle-length-unit">days</small>
               </div>
-              <div class="cycle-length-field">
-                <label for="period-duration">Period duration</label>
-                <div class="cycle-number-control">
-                  <button id="period-duration-decrease" type="button" aria-label="Decrease period duration" aria-controls="period-duration">−</button>
-                  <input id="period-duration" type="number" min="1" step="1" value="4" required aria-describedby="period-duration-unit">
-                  <button id="period-duration-increase" type="button" aria-label="Increase period duration" aria-controls="period-duration">+</button>
+              <label for="period-start">When did your last period start?</label>
+              <input id="period-start" type="date" required aria-describedby="cycle-privacy">
+              <div class="cycle-lengths">
+                <div class="cycle-length-field">
+                  <label for="cycle-length">Cycle length</label>
+                  <div class="cycle-number-control">
+                    <button id="cycle-length-decrease" type="button" aria-label="Decrease cycle length" aria-controls="cycle-length">−</button>
+                    <input id="cycle-length" type="number" min="1" step="1" value="28" required aria-describedby="cycle-length-unit">
+                    <button id="cycle-length-increase" type="button" aria-label="Increase cycle length" aria-controls="cycle-length">+</button>
+                  </div>
+                  <small id="cycle-length-unit">days</small>
                 </div>
-                <small id="period-duration-unit">days</small>
+                <div class="cycle-length-field">
+                  <label for="period-duration">Period duration</label>
+                  <div class="cycle-number-control">
+                    <button id="period-duration-decrease" type="button" aria-label="Decrease period duration" aria-controls="period-duration">−</button>
+                    <input id="period-duration" type="number" min="1" step="1" value="4" required aria-describedby="period-duration-unit">
+                    <button id="period-duration-increase" type="button" aria-label="Increase period duration" aria-controls="period-duration">+</button>
+                  </div>
+                  <small id="period-duration-unit">days</small>
+                </div>
               </div>
-            </div>
-            <p id="cycle-privacy" class="helper-text">Your inputs are not saved anywhere. Reloading clears this preview.</p>
-            <p id="cycle-error" role="alert"></p>
-            <button type="submit" class="primary-link">Predict cyle</button>
-          </form>
-          <section class="cycle-card calendar-card" aria-labelledby="calendar-title">
-            <h2 id="calendar-title">Your calendar</h2>
-            <p class="calendar-description">Predictions</p>
-            <div id="current-calendar"></div>
-            <div class="calendar-legend" aria-label="Calendar legend">
-              <span><i class="legend-dot legend-dot--period" aria-hidden="true"></i>Entered period</span>
-              <span><i class="legend-dot legend-dot--predicted" aria-hidden="true"></i>Predicted period</span>
-              <span><i class="legend-dot legend-dot--fertile" aria-hidden="true"></i>Fertile window</span>
-              <span><i class="legend-dot legend-dot--ovulation" aria-hidden="true"></i>Ovulation</span>
-              <span><i class="legend-dot legend-dot--pms" aria-hidden="true"></i>PMS</span>
-              <span><i class="legend-dot legend-dot--today" aria-hidden="true"></i>Today</span>
-            </div>
-            <p class="helper-text">All predictions are estimates based on your cycle length and may shift. Ovulation is estimated 14 days before the next period. The fertile window runs from 5 days before ovulation through ovulation day. PMS is estimated for the 7 days before a period.</p>
-            <p class="helper-text">These estimates cannot confirm ovulation. Do not use these estimates for contraception. This is not medical advice.</p>
-            <p id="cycle-status" class="helper-text" aria-live="polite"></p>
-          </section>
+              <p id="cycle-privacy" class="helper-text">Your inputs are not saved anywhere. Reloading clears this preview.</p>
+              <p id="cycle-error" role="alert"></p>
+              <button type="submit" class="primary-link">Predict cyle</button>
+            </form>
+            <section class="cycle-card calendar-card" aria-labelledby="calendar-title">
+              <h2 id="calendar-title">Your calendar</h2>
+              <p class="calendar-description">Predictions</p>
+              <div id="current-calendar"></div>
+              <div class="calendar-legend" aria-label="Calendar legend">
+                <span><i class="legend-dot legend-dot--period" aria-hidden="true"></i>Entered period</span>
+                <span><i class="legend-dot legend-dot--predicted" aria-hidden="true"></i>Predicted period</span>
+                <span><i class="legend-dot legend-dot--fertile" aria-hidden="true"></i>Fertile window</span>
+                <span><i class="legend-dot legend-dot--ovulation" aria-hidden="true"></i>Ovulation</span>
+                <span><i class="legend-dot legend-dot--pms" aria-hidden="true"></i>PMS</span>
+                <span><i class="legend-dot legend-dot--today" aria-hidden="true"></i>Today</span>
+              </div>
+              <p class="helper-text">All predictions are estimates based on your cycle length and may shift. Ovulation is estimated 14 days before the next period. The fertile window runs from 5 days before ovulation through ovulation day. PMS is estimated for the 7 days before a period.</p>
+              <p class="helper-text">These estimates cannot confirm ovulation. Do not use these estimates for contraception. This is not medical advice.</p>
+              <p id="cycle-status" class="helper-text" aria-live="polite"></p>
+            </section>
+          </div>
         </div>
       </main>
       <footer class="site-footer">

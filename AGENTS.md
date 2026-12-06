@@ -62,8 +62,12 @@ Do not reopen these without a concrete reason.
 - Use the exact, case-sensitive `<storage>/apps/PeriodTracker/` path. Do not migrate or delete resources from older or differently cased paths. Create the marker conditionally and never overwrite an existing resource.
 - If a WebID advertises multiple `space:storage` locations, let the user choose rather than silently selecting one. Registration writes require explicit consent; consent does not grant Solid permissions.
 - Recheck the active identity around asynchronous Pod operations; results from a logged-out or changed session must not update the UI or trigger redirects.
-- Redirect registered users to Predict on login. Gate Home/Get started and Period data/Mood according to registration state; keep Predict available.
+- Redirect registered users to Predict on login. Gate Predict navigation/content, Home/Get started, and Period data/Mood according to registration state; authenticated unregistered Predict visits go to Get started.
 - Centralize namespace IRIs used by JS/TS in `src/data/prefixes.js`; keep Turtle `@prefix` declarations in Turtle files.
+- Use the exported vocabulary URL and version from `src/data/SolidPeriodTrackerVocabulary.js` wherever app code needs them; keep Turtle static and test its ontology URL/version and example prefix against those exports.
+- Keep the exact Period Tracker Pod container path as an independent export in `src/data/SolidPeriodTrackerVocabulary.js`; never derive it from the vocabulary URL.
+- Record `dcterms:created` on the registration marker; put vocabulary `dcterms:conformsTo`/`owl:versionInfo` and application `schema:softwareVersion` on `https://solidperiodtracker.github.io/`. Source the app version from `package.json` and do not migrate existing markers.
+- Keep reusable Pod operations in `src/shared/solid/pod.ts` and WebID profile operations in `src/shared/solid/webid.ts`; keep session and UI observers in the account layer.
 
 ## When I correct you
 

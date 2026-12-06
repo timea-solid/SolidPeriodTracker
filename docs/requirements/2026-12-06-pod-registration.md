@@ -27,7 +27,7 @@
 
 - Reuse and extend existing `space:storage` profile discovery, keeping RDF statements scoped to the authoritative WebID profile. Validate storage URLs, and distinguish missing/inaccessible storage from an absent container.
 - For registration, ensure `<storage>/app/` and `<storage>/app/periodTracker/` exist as Solid containers. Reuse existing containers; create only missing ones via authenticated Solid requests. Handle races and permission errors without treating access denial as absence.
-- Create an RDF Turtle metadata/test resource with a unique filename inside the tracker container, using a conditional write and standard RDF predicates to link the vocabulary, record its actual ontology version and a UTC creation timestamp. The repository vocabulary currently identifies version `1.0.0` and its canonical URL in `data/SolidPeriodTrackerVocabulary.ttl`. Never overwrite an existing resource; retries may leave additional test resources, including after a partial failure.
+- Create an RDF Turtle metadata/test resource with a unique filename inside the tracker container, using a conditional write and standard RDF predicates to link the vocabulary, record its actual ontology version and a UTC creation timestamp. Read the canonical vocabulary URL and version from `src/data/SolidPeriodTrackerVocabulary.js`; keep the Turtle source static and verify its metadata against those exports. Never overwrite an existing resource; retries may leave additional test resources, including after a partial failure.
 - Read back and verify the newly created metadata using the authenticated session; report read/write failures explicitly. This verifies the current session's effective access, not all ACL/ACP policies or access by other principals. Do not change Pod permissions or claim that checking consent grants them.
 - Make retries safe after partial creation or concurrent registration; do not delete resources on failure. Show meaningful progress, success, and actionable errors.
 - Keep the home-page Pod discovery and redirect behavior consistent with the new path; preserve the ability to navigate Home.
@@ -90,9 +90,9 @@ Approved by the user with the newsletter deferred and the lowercase `app/periodT
 
 ## Registered-only pages (approved)
 
-- Hide the Period data and Mood navigation items until the current session is confirmed signed in and the tracker container and `registration.ttl` are readable. Leave Home and Predict available.
-- Gate both pages' content by the same registration check, including direct visits and subsequent logout or identity changes; keep it hidden while checking so it cannot flash.
-- Proposed behavior for a signed-out or unregistered direct visitor: redirect to Get started. For a storage-check failure, keep the page content hidden and show the existing error instead of redirecting.
+- Hide the Period data and Mood navigation items until the current session is confirmed signed in and the tracker container and `registration.ttl` are readable. A later approved change also gates Predict for signed-in users without registration; Home and signed-out Predict behavior remain unchanged.
+- Gate Period data and Mood content by the same registration check, including direct visits and subsequent logout or identity changes. For Predict, hide its navigation and page for signed-in unregistered users; keep it hidden while checking so it cannot flash.
+- Redirect signed-out or unregistered direct visitors to Period data or Mood to Get started. For Predict, redirect authenticated users only after registration is confirmed missing; preserve its existing signed-out redirect behavior. On storage-check failure, keep gated content hidden and show the existing error instead of redirecting.
 - Reuse the existing authenticated discovery and stale-check protection; do not make a separate registration request for each menu item. Preserve existing login and registration redirects.
 - This is a client-side UI gate, not a replacement for Solid Pod access controls.
 - Add focused fake-Pod tests first for signed-out, registered, unregistered, inaccessible-marker, logout, identity-change and stale-check cases, as well as both direct pages and navigation items.

@@ -1,6 +1,7 @@
 import type { Session } from '../account/session.ts'
-import type { TrackerStore } from '../account/pod.ts'
-import { loadRegistrationProfile, registerPod } from './registration.ts'
+import { registerPod } from '../shared/solid/pod.ts'
+import type { TrackerStore } from '../shared/solid/pod.ts'
+import { loadWebIdProfile } from '../shared/solid/webid.ts'
 
 export function bindRegistrationDialog (
   session: Session & { authFetch(input: string, init?: RequestInit): Promise<Response> },
@@ -58,7 +59,7 @@ export function bindRegistrationDialog (
     status.textContent = 'Loading your profile...'
     updateSubmit()
     dialog.showModal()
-    loadRegistrationProfile(store, current).then((profile) => {
+    loadWebIdProfile(store, current).then((profile) => {
       if (request !== generation || !dialog.open) return
       assertSession(current)
       if (profile.name) title.textContent = `Welcome ${profile.name}`
