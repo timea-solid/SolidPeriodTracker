@@ -20,14 +20,16 @@
     <nav class="site-nav" aria-label="Main navigation">
         <a href="/">Home</a><a href="/calendar/">Predict</a><a href="/period-data/">Period data</a><a href="/mood/" aria-current="page">Mood</a><a href="/registration/">Get started</a>
     </nav>
-    <main class="page-content">
+    <main class="page-content" data-registered-page>
+        <p data-session-error role="alert"></p>
+        <div data-registered-content hidden>
         <p class="eyebrow" role="heading" aria-level="1">Your mood</p>
         <p class="intro">A little space for how you feel.</p>
 
         <p data-session-status aria-live="polite"></p>
-        <p data-session-error role="alert"></p>
         <p class="notice">Mood logs are an unfinished prototype.</p>
         <a class="primary-link" href="/registration/">Get started <span aria-hidden="true">→</span></a>
+        </div>
         
     </main>
 

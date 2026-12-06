@@ -17,13 +17,52 @@
       <nav class="site-nav" aria-label="Main navigation">
         <a href="/">Home</a><a href="/calendar/">Predict</a><a href="/period-data/">Period data</a><a href="/mood/">Mood</a><a href="/registration/" aria-current="page">Get started</a>
       </nav>
-      <main class="page-content">
-        <p class="eyebrow" role="heading" aria-level="1">Getting started</p>
-        <p class="intro">A little preparation for your tracking journey.</p>
-        <p data-session-status aria-live="polite"></p>
+      <main class="page-content getting-started-page">
         <p data-session-error role="alert"></p>
-        <p class="notice">Registration is an unfinished prototype.</p>
-        <a class="primary-link" href="/registration/prototype.html">View registration prototype <span aria-hidden="true">→</span></a>
+        <p data-pod-status aria-live="polite"></p>
+        <p data-pod-error role="alert"></p>
+        <div data-registration-content hidden>
+        <p class="eyebrow" role="heading" aria-level="1">Getting started</p>
+        <div class="registration-steps">
+          <section class="registration-step" data-registration-audience="logged-out" hidden aria-labelledby="pod-registration-title">
+            <p class="eyebrow" role="heading" aria-level="2" id="pod-registration-title">1. Choose where to store your data</p>
+            <p>This application does not store any of your data.</p>
+            <p>For this reason, you first need to choose where your Personal Online Data (Pod) is stored. <a href="https://solidproject.org/">Read more</a>.</p>
+            <div class="provider-cta-group">
+              <a class="primary-link" href="https://solidcommunity.net/.account/login/password/register/">Register for a Pod <span aria-hidden="true">→</span></a>
+              <p class="helper-text provider-alternative"><a href="https://solidproject.org/get_a_pod">or choose a different provider</a></p>
+            </div>
+          </section>
+          <section class="registration-step" aria-labelledby="app-registration-title">
+            <p class="eyebrow" role="heading" aria-level="2" id="app-registration-title">2. Register to use this application</p>
+            <div data-registration-audience="logged-out" hidden>
+              <p>If you have a Pod, log in above, then register to use this app.</p>
+            </div>
+            <div data-registration-audience="logged-in" hidden>
+              <p>Now that you decided where to host your data.</p>
+              <button type="button" class="primary-link" id="open-registration">Register</button>
+              <p class="helper-text">This creates a dedicated place for this app in your Pod.</p>
+            </div>
+          </section>
+        </div>
+        <dialog id="registration-dialog" aria-labelledby="registration-dialog-title">
+          <article>
+            <header>
+              <button type="button" aria-label="Close" rel="prev" id="close-registration"></button>
+              <h2 id="registration-dialog-title">Welcome</h2>
+            </header>
+            <p>We need to create a folder in your Pod where all the data is created and read from.</p>
+            <form id="registration-form">
+              <label id="registration-storage-label" hidden for="registration-storage">Choose where to store your data</label>
+              <select id="registration-storage" hidden></select>
+              <label class="registration-consent"><input id="registration-consent" type="checkbox" required> Consent to read and write your Period Tracker data by this app.</label>
+              <p id="registration-status" aria-live="polite"></p>
+              <p id="registration-error" role="alert"></p>
+              <button type="submit" class="primary-link" id="submit-registration" disabled>Register</button>
+            </form>
+          </article>
+        </dialog>
+        </div>
       </main>
       <footer class="site-footer">
         <p>Created with <span role="img" aria-label="love">❤️</span> by <a href="https://timea.solidcommunity.net/">Timea Turdean</a> · <a href="https://github.com/timea-solid/SolidPeriodTracker">Source</a> · <a href="https://github.com/timea-solid/SolidPeriodTracker/releases" aria-label="Release notes for version %APP_VERSION%">v%APP_VERSION%</a></p>

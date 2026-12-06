@@ -41,6 +41,102 @@ await test('existing screens use SolidOS and their local links resolve', () => {
   }
 })
 
+await test('Get started explains Pod and app registration with session-specific steps', () => {
+  const registration = fs.readFileSync(path.join(appRoot, 'registration/index.html'), 'utf8')
+  const main = fs.readFileSync(path.join(appRoot, 'shared/main.ts'), 'utf8')
+  const styles = fs.readFileSync(path.join(appRoot, 'shared/app.css'), 'utf8')
+
+  assert.match(registration, /<main class="page-content getting-started-page">/)
+  assert.match(registration, /class="registration-steps"/)
+  assert.match(registration, /class="registration-step"/)
+  assert.match(registration, /<p class="eyebrow" role="heading" aria-level="2" id="pod-registration-title">1\. Choose where to store your data<\/p>/)
+  assert.match(registration, /<p class="eyebrow" role="heading" aria-level="2" id="app-registration-title">2\. Register to use this application<\/p>/)
+  assert.match(registration, /data-registration-audience="logged-out"[^>]*hidden/)
+  assert.match(registration, /This application does not store any of your data/)
+  assert.match(registration, /choose where your Personal Online Data \(Pod\) is stored/)
+  assert.match(registration, /<a href="https:\/\/solidproject\.org\/">Read more<\/a>/)
+  assert.match(registration, /href="https:\/\/solidcommunity\.net\/\.account\/login\/password\/register\/"/)
+  assert.match(registration, /<a href="https:\/\/solidproject\.org\/get_a_pod">or choose a different provider<\/a>/)
+  assert.match(registration, /If you have a Pod, log in above, then register to use this app\./)
+  assert.match(registration, /data-registration-audience="logged-in"[^>]*hidden/)
+  assert.match(registration, /Now that you decided where to host your data/)
+  assert.match(registration, /<button type="button" class="primary-link" id="open-registration">Register<\/button>/)
+  assert.match(registration, /<dialog id="registration-dialog"/)
+  assert.match(registration, /id="registration-consent" type="checkbox" required/)
+  assert.match(registration, /This creates a dedicated place for this app in your Pod\./)
+  assert.doesNotMatch(registration, /A little preparation for your tracking journey\./)
+  assert.doesNotMatch(registration, /data-session-status|You are not signed in\./)
+  assert.match(main, /data-registration-audience/)
+  assert.match(main, /authSession\.isActive \?\? authSession\.info\?\.isLoggedIn/)
+  assert.match(styles, /\.getting-started-page \.eyebrow\[aria-level="2"\]\s*\{[^}]*font-size:\s*0\.75rem;/)
+  assert.match(styles, /\.registration-steps\s*\{[^}]*grid-template-columns:\s*repeat\(2,/)
+  assert.match(styles, /@media \(max-width: 640px\)[\s\S]*?\.registration-steps\s*\{[^}]*grid-template-columns:\s*1fr;/)
+  assert.match(registration, /class="provider-cta-group"[\s\S]*class="helper-text provider-alternative"/)
+  assert.match(styles, /\.provider-alternative\s*\{[^}]*text-align:\s*center;/)
+  assert.match(styles, /\.provider-alternative\s*\{[^}]*font-size:\s*0\.75rem;/)
+  assert.match(styles, /\.provider-alternative a\s*\{[^}]*color:\s*#806b70;/)
+  assert.match(styles, /\.provider-cta-group\s*\{[^}]*width:\s*100%;[^}]*align-items:\s*center;/)
+  assert.match(styles, /\.provider-cta-group \.provider-alternative\s*\{[^}]*width:\s*100%;/)
+  assert.match(styles, /\.provider-cta-group \.provider-alternative\s*\{[^}]*margin-top:\s*0\.5rem;/)
+  assert.ok(registration.indexOf('Read more</a>') < registration.indexOf('class="provider-cta-group"'), 'provider actions must remain below the explanation')
+})
+
+await test('Get started hides registration content until registration is checked', () => {
+  const registration = fs.readFileSync(path.join(appRoot, 'registration/index.html'), 'utf8')
+  const main = fs.readFileSync(path.join(appRoot, 'shared/main.ts'), 'utf8')
+  assert.match(registration, /<div data-registration-content hidden>[\s\S]*Getting started[\s\S]*<dialog id="registration-dialog"/)
+  assert.match(registration, /data-pod-error role="alert"/)
+  assert.match(main, /observeRegistration\(authSession, store, podStatus, podError/)
+  assert.match(main, /registrationContent\.hidden = !visible \|\| !sessionChecked/)
+  assert.match(main, /window\.location\.assign\('\/calendar\/'\)/)
+})
+
+await test('Get started navigation is hidden until its visibility is determined', () => {
+  const css = fs.readFileSync(path.join(appRoot, 'shared/app.css'), 'utf8')
+  const main = fs.readFileSync(path.join(appRoot, 'shared/main.ts'), 'utf8')
+  assert.match(css, /\.site-nav a\[href="\/registration\/"\]:not\(\[data-registration-visible\]\)\s*\{\s*display:\s*none;\s*\}/)
+  assert.match(main, /\.site-nav a\[href="\/registration\/"\]/)
+  assert.match(main, /setMenuVisible/)
+})
+
+await test('Mood and Period data navigation and content are gated by registration', () => {
+  const css = fs.readFileSync(path.join(appRoot, 'shared/app.css'), 'utf8')
+  const main = fs.readFileSync(path.join(appRoot, 'shared/main.ts'), 'utf8')
+  for (const page of ['mood/index.html', 'period-data/index.html']) {
+    const html = fs.readFileSync(path.join(appRoot, page), 'utf8')
+    assert.match(html, /<main class="page-content" data-registered-page>/, page)
+    assert.match(html, /<div data-registered-content hidden>[\s\S]*class="eyebrow"/, page)
+    assert.match(html, /data-session-error role="alert"/, page)
+  }
+  assert.match(css, /\.site-nav a\[href="\/period-data\/"\]:not\(\[data-registered-visible\]\)/)
+  assert.match(css, /\.site-nav a\[href="\/mood\/"\]:not\(\[data-registered-visible\]\)/)
+  assert.match(main, /menu\.toggleAttribute\('data-registered-visible', registered && sessionChecked && sessionAvailable\)/)
+  assert.match(main, /registeredContent\.hidden = !registered \|\| !sessionChecked \|\| !sessionAvailable/)
+  assert.match(main, /!protectedPage \|\| \(sessionChecked && sessionAvailable\)/)
+})
+
+await test('Home navigation and both Home pages are hidden while registration is checked', () => {
+  const css = fs.readFileSync(path.join(appRoot, 'shared/app.css'), 'utf8')
+  const main = fs.readFileSync(path.join(appRoot, 'shared/main.ts'), 'utf8')
+  assert.match(css, /\.site-nav a\[href="\/"\]:not\(\[data-registration-visible\]\)/)
+  assert.match(main, /\.site-nav a\[href="\/"\]/)
+  for (const page of ['index.html', 'home/index.html']) {
+    const html = fs.readFileSync(path.join(appRoot, page), 'utf8')
+    assert.match(html, /data-session-error role="alert"[\s\S]*<div data-home-content hidden>/, page)
+    assert.match(html, /<div data-home-content hidden>[\s\S]*class="eyebrow"/, page)
+  }
+})
+
+await test('Predict navigation and page content are hidden until the session is confirmed', () => {
+  const css = fs.readFileSync(path.join(appRoot, 'shared/app.css'), 'utf8')
+  const main = fs.readFileSync(path.join(appRoot, 'shared/main.ts'), 'utf8')
+  const calendar = fs.readFileSync(path.join(appRoot, 'calendar/index.html'), 'utf8')
+  assert.match(css, /\.site-nav a\[href="\/calendar\/"\]:not\(\[data-session-visible\]\)/)
+  assert.match(calendar, /data-session-error role="alert"[\s\S]*<div data-predict-content hidden>[\s\S]*Your calendar/)
+  assert.match(main, /observePredictAccess\(authSession/)
+  assert.match(main, /window\.location\.assign\('\/'\)/)
+})
+
 await test('every page has the same navigation below its header and uses the app icon', () => {
   const destinations = [
     '/',
@@ -153,12 +249,52 @@ await test('pages load styles before rendering and give each app image an initia
   }
 })
 
+await test('every page uses the same main content bottom padding at all viewport sizes', () => {
+  const css = fs.readFileSync(path.join(appRoot, 'shared/app.css'), 'utf8')
+  for (const page of pages) {
+    const html = fs.readFileSync(path.join(appRoot, page), 'utf8')
+    assert.match(html, /<main class="page-content(?:\s[^"]*)?"/, page)
+  }
+  assert.match(css, /\.page-content\s*\{\s*padding-block:\s*1\.25rem 2rem;\s*\}/)
+  assert.doesNotMatch(css, /\.page-content\.home-page\s*\{[^}]*padding/)
+  assert.match(css, /@media \(max-width: 640px\)[\s\S]*?\.page-content\s*\{\s*padding-block-start:\s*1rem;\s*\}/)
+})
+
 await test('account menu hover and selection use account-scoped theme colors', () => {
   const css = fs.readFileSync(path.join(appRoot, 'shared/app.css'), 'utf8')
   const accountStyles = css.match(/solid-ui-account\s*\{([^}]*)\}/)?.[1]
   assert.ok(accountStyles, 'missing account styles')
   assert.match(accountStyles, /--solid-ui-color-primary-hover:\s*[^;]+;/)
   assert.match(accountStyles, /--solid-ui-color-primary-selected:\s*[^;]+;/)
+})
+
+await test('registration dialog submit button is compact and centered', () => {
+  const css = fs.readFileSync(path.join(appRoot, 'shared/app.css'), 'utf8')
+  const button = css.match(/#submit-registration\s*\{([^}]*)\}/)?.[1]
+  assert.ok(button)
+  assert.match(button, /display:\s*flex;/)
+  assert.match(button, /width:\s*fit-content;/)
+  assert.match(button, /margin-inline:\s*auto;/)
+})
+
+await test('registration consent label is centered and smaller', () => {
+  const html = fs.readFileSync(path.join(appRoot, 'registration/index.html'), 'utf8')
+  const css = fs.readFileSync(path.join(appRoot, 'shared/app.css'), 'utf8')
+  assert.match(html, /<label class="registration-consent"><input id="registration-consent" type="checkbox" required>/)
+  const label = css.match(/#registration-form \.registration-consent\s*\{([^}]*)\}/)?.[1]
+  assert.ok(label)
+  assert.match(label, /max-width:\s*none;/)
+  assert.match(label, /font-size:\s*0\.875rem;/)
+  assert.match(label, /text-align:\s*center;/)
+})
+
+await test('registration status uses the eyebrow color without changing error styling', () => {
+  const html = fs.readFileSync(path.join(appRoot, 'registration/index.html'), 'utf8')
+  const css = fs.readFileSync(path.join(appRoot, 'shared/app.css'), 'utf8')
+  assert.match(html, /<p id="registration-status" aria-live="polite"><\/p>/)
+  assert.match(css, /\.eyebrow,\s*\.home-page \.section-title,\s*#registration-status\s*\{\s*color:\s*#a05868;\s*\}/)
+  assert.match(html, /<p id="registration-error" role="alert"><\/p>/)
+  assert.match(css, /#registration-dialog \[role="alert"\]:not\(:empty\)\s*\{\s*color:\s*#a3223d;\s*\}/)
 })
 
 await test('each page presents its title in the eyebrow without an h1 element', () => {

@@ -44,3 +44,99 @@ await test('session restoration errors are visible without revealing exception d
   assert.equal(error.textContent, '')
   assert.equal(status.textContent, 'You are signed in.')
 })
+
+await test('Predict access follows confirmed session state independently of registration', async () => {
+  const { observePredictAccess } = await import('../src/account/session.ts')
+  const handlers: Partial<Record<SessionEvent, () => void>> = {}
+  const session: Session = { isActive: false, events: { on (event, handler) { handlers[event] = handler } } }
+  let menu = false
+  let content = false
+  let redirects = 0
+  const access = observePredictAccess(session, {
+    setMenuVisible (visible) { menu = visible },
+    setContentVisible (visible) { content = visible },
+    navigateToHome () { redirects++ }
+  })
+
+  handlers.sessionRestore?.()
+  assert.equal(menu, false)
+  assert.equal(content, false)
+  assert.equal(redirects, 0)
+  access.update(false)
+  assert.equal(redirects, 0, 'restoration failure must not redirect')
+  assert.equal(content, false)
+  session.isActive = true
+  handlers.login?.()
+  assert.equal(menu, true)
+  assert.equal(content, true, 'a signed-in user does not need registration')
+  assert.equal(redirects, 0)
+  session.isActive = undefined
+  handlers.sessionChange?.()
+  assert.equal(menu, false)
+  assert.equal(content, false)
+  assert.equal(redirects, 0, 'unknown session state must not redirect')
+  session.isActive = true
+  handlers.sessionRestore?.()
+  assert.equal(content, true)
+  session.isActive = false
+  handlers.logout?.()
+  assert.equal(menu, false)
+  assert.equal(content, false)
+  assert.equal(redirects, 1)
+})
+
+await test('Predict handles direct visits after session restoration', async () => {
+  const { observePredictAccess } = await import('../src/account/session.ts')
+  const session: Session = { info: { isLoggedIn: true }, events: { on () {} } }
+  let redirects = 0
+  let visible = false
+  const access = observePredictAccess(session, {
+    setMenuVisible (value) { visible = value },
+    setContentVisible () {},
+    navigateToHome () { redirects++ }
+  })
+  access.update(true)
+  assert.equal(visible, true)
+  assert.equal(redirects, 0)
+  session.info = { isLoggedIn: false }
+  access.update(true)
+  assert.equal(visible, false)
+  assert.equal(redirects, 1)
+})
+
+await test('Predict access integrates with session restoration and recovery', async () => {
+  const { bindSession, observePredictAccess } = await import('../src/account/session.ts')
+  const handlers: Partial<Record<SessionEvent, Array<() => void>>> = {}
+  const session: Session = {
+    info: { isLoggedIn: false },
+    events: { on (event, handler) { (handlers[event] ??= []).push(handler) } }
+  }
+  const error = { textContent: '' }
+  let rejectRestore: (reason: Error) => void = () => { throw new Error('Restore was not started.') }
+  const restoring = bindSession({
+    checkUser: () => new Promise((resolve, reject) => { rejectRestore = reject })
+  }, session, null, error)
+  let visible = false
+  let redirects = 0
+  const access = observePredictAccess(session, {
+    setMenuVisible (value) { visible = value },
+    setContentVisible (value) { assert.equal(value, visible) },
+    navigateToHome () { redirects++ }
+  })
+  for (const handler of handlers.sessionRestore ?? []) handler()
+  assert.equal(redirects, 0)
+  rejectRestore(new Error('offline'))
+  await restoring
+  access.update(!error.textContent)
+  assert.match(error.textContent, /Unable to restore/)
+  assert.equal(visible, false)
+  assert.equal(redirects, 0)
+  session.info = { isLoggedIn: true }
+  for (const handler of handlers.login ?? []) handler()
+  assert.equal(error.textContent, '')
+  assert.equal(visible, true)
+  session.info.isLoggedIn = false
+  for (const handler of handlers.logout ?? []) handler()
+  assert.equal(visible, false)
+  assert.equal(redirects, 1)
+})
