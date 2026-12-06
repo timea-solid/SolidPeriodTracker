@@ -41,6 +41,16 @@ await test('existing screens use SolidOS and their local links resolve', () => {
   }
 })
 
+await test('Pod information and provider links open safely in a new tab', () => {
+  const registration = fs.readFileSync(path.join(appRoot, 'registration/index.html'), 'utf8')
+  for (const url of ['https://solidproject.org/', 'https://solidcommunity.net/.account/login/password/register/', 'https://solidproject.org/get_a_pod']) {
+    const link = [...registration.matchAll(/<a\b[^>]*>/g)].find(([tag]) => tag.includes(`href="${url}"`))
+    assert.ok(link, `missing provider link: ${url}`)
+    assert.match(link[0], /target="_blank"/, url)
+    assert.match(link[0], /rel="noopener noreferrer"/, url)
+  }
+})
+
 await test('Get started explains Pod and app registration with session-specific steps', () => {
   const registration = fs.readFileSync(path.join(appRoot, 'registration/index.html'), 'utf8')
   const main = fs.readFileSync(path.join(appRoot, 'shared/main.ts'), 'utf8')
@@ -54,9 +64,9 @@ await test('Get started explains Pod and app registration with session-specific 
   assert.match(registration, /data-registration-audience="logged-out"[^>]*hidden/)
   assert.match(registration, /This application does not store any of your data/)
   assert.match(registration, /choose where your Personal Online Data \(Pod\) is stored/)
-  assert.match(registration, /<a href="https:\/\/solidproject\.org\/">Read more<\/a>/)
+  assert.match(registration, /<a href="https:\/\/solidproject\.org\/"[^>]*>Read more<\/a>/)
   assert.match(registration, /href="https:\/\/solidcommunity\.net\/\.account\/login\/password\/register\/"/)
-  assert.match(registration, /<a href="https:\/\/solidproject\.org\/get_a_pod">or choose a different provider<\/a>/)
+  assert.match(registration, /<a href="https:\/\/solidproject\.org\/get_a_pod"[^>]*>or choose a different provider<\/a>/)
   assert.match(registration, /If you have a Pod, log in above, then register to use this app\./)
   assert.match(registration, /data-registration-audience="logged-in"[^>]*hidden/)
   assert.match(registration, /Now that you decided where to host your data/)
@@ -197,6 +207,14 @@ await test('welcome page and registration prototype retain their available behav
   assert.match(registration, /id="periodEnd"/)
   assert.match(registration, /<button\b[^>]*id="newuser-button"[^>]*disabled/)
   assert.match(registration, /No data will be saved/)
+})
+
+await test('welcome page contains one prediction section and one full-access card with unique IDs', () => {
+  const home = fs.readFileSync(path.join(appRoot, 'index.html'), 'utf8')
+  assert.equal([...home.matchAll(/class="eyebrow section-title prediction-title"/g)].length, 1)
+  assert.equal([...home.matchAll(/class="account-note full-access"/g)].length, 1)
+  const ids = [...home.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1])
+  assert.equal(new Set(ids).size, ids.length, 'home page IDs must be unique')
 })
 
 await test('welcome and Predict pages offer the same temporary calculator and single-month view', () => {
