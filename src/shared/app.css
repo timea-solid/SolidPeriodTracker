@@ -133,7 +133,8 @@ solid-ui-account {
   line-height: 1.08;
 }
 
-.eyebrow {
+.eyebrow,
+.home-page .section-title {
   margin-bottom: 1rem;
   color: #a05868;
   font-size: 0.7rem;
@@ -143,6 +144,13 @@ solid-ui-account {
 
 .eyebrow[role="heading"] {
   font-size: clamp(1.4rem, 3vw, 2rem);
+  letter-spacing: 0.01em;
+  line-height: 1.25;
+}
+
+.home-page .section-title {
+  font-family: var(--pico-font-family);
+  font-size: 0.9rem;
   letter-spacing: 0.01em;
   line-height: 1.25;
 }
@@ -176,6 +184,7 @@ solid-ui-account {
   align-items: center;
   gap: 1.5rem;
   padding: 0.8rem 1.2rem;
+  border: 0;
   border-radius: 0.7rem;
   background: #9c4f60;
   color: #fff;
@@ -231,20 +240,29 @@ solid-ui-account {
 
 .welcome-details {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   gap: 2rem;
+  max-width: 42rem;
+  margin-inline: auto;
   margin-bottom: 0;
   padding: 2.5rem 0 1.25rem;
+  text-align: center;
 }
 
-.welcome-details h2 {
+.welcome-details h2,
+.full-access h2 {
   margin-bottom: 0.6rem;
   font-family: Georgia, serif;
   font-size: 1.5rem;
   font-weight: 500;
 }
 
-.welcome-details p {
+.home-page .prediction-title {
+  text-align: center;
+}
+
+.welcome-details p,
+.full-access p {
   color: #746167;
 }
 
@@ -257,6 +275,13 @@ solid-ui-account {
 
 .account-note p:last-child {
   margin-bottom: 0;
+}
+
+.home-page .full-access {
+  width: 100%;
+  max-width: 42rem;
+  margin: 1.5rem auto 2rem;
+  text-align: center;
 }
 
 [data-session-status]:empty,

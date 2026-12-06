@@ -7,14 +7,21 @@ Run one test class while you work, and the full suite before you report.
 ## Before you write code
 
 - Ask before you write code when two readings of the request would lead to different results.
-- Write a plan and wait for my approval when a change touches the public API, the vocabulary or data schema, authentication or the architecture, or more than 3 files. The plan goes to `docs/plans/YYYY-MM-DD-<topic>.md`.
+- Write a plan and wait for my approval when a change touches the public API, the vocabulary or data schema, authentication or the architecture, or more than 3 files. The plan goes to `docs/requirements/YYYY-MM-DD-<topic>.md`.
 - Copy the pattern of the closest existing feature.
 - For structure, paths and conventions, follow the existing code over this file, and tell me where they disagree. The boundaries below always hold.
 
 ## While you write code
 
+- Do not move away from the Solid-first model.
+- Do not replace the RDF vocabulary with ad hoc JSON-only structures.
+- Prefer clear, maintainable structure over framework-heavy complexity.
+- For now, focus on the web app and Solid interaction.
 - Make the smallest change that solves the task. Leave nearby code as it is: no refactoring, no extra features, no cleanup.
 - Change an existing file before you create a new one.
+- Modern, usable interface for managing data.
+- Clear views for adding/editing entries and viewing statistics.
+- Should feel like a real web app, not an experimental prototype.
 - Fix a bug in two steps. First write a test that fails because of the bug, then change the code until it passes.
 
 ## Done means

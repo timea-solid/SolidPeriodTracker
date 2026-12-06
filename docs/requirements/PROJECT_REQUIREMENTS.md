@@ -44,11 +44,6 @@ Important concept names:
 - App can compute or display period length and cycle length.
 - Data should remain consistent with the ontology.
 
-### Web app behavior
-- Modern, usable interface for managing data.
-- Clear views for adding/editing entries and viewing statistics.
-- Should feel like a real web app, not an experimental prototype.
-
 ## Architecture guidance
 ### Current phase
 - Build a web app using Solid-compatible frontend patterns.
@@ -74,14 +69,6 @@ The implementation is successful if:
 - the system keeps the existing vocabulary and model intact
 - the app is structured as a usable web app
 - the design supports future Java API integration without redesigning the data model
-
-## Implementation notes for the AI
-- Do not move away from the Solid-first model.
-- Do not replace the RDF vocabulary with ad hoc JSON-only structures.
-- Keep domain objects aligned with the project ontology.
-- Prefer clear, maintainable structure over framework-heavy complexity.
-- For now, focus on the web app and Solid interaction.
-- Treat the Java backend as a future layer, not the starting point.
 
 # Resources
 * to read for design & features: https://www.vox.com/the-goods/2018/11/13/18079458/menstrual-tracking-surveillance-glow-clue-apple-health

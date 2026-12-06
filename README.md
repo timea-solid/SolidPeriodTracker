@@ -41,21 +41,26 @@ declarations.
 
 `npm start` previews the production build. Production hosting must serve the
 generated `dist/` directory and its subdirectories. Application pages and code
-are organized by feature under `src/`: calendar, period data, mood, statistics,
+are organized by feature under `src/`: calendar, period data, mood,
 registration and home, with shared setup and account logic in `shared/` and
 `account/`. Public assets remain in `public/`, tests in `tests/`, and vocabulary
 and example data in `data/`. The page URLs reflect the feature folders; old
 URLs are not retained. The footer displays the version from `package.json` and
 links to the project's GitHub releases.
+Vite runs in multi-page mode and returns 404 for missing pages. Production
+hosting should not rewrite missing page URLs to the welcome page.
 
 ## Prototype limitations
 
-Registration, editing, mood logging and statistics remain unfinished prototypes.
-The registration form does not save data. The dashboard calendar displays dates
-but does not read or predict periods.
-All pages share the same navigation and styling; the calendar remains a date-only
-prototype rather than a prediction or period history. Its month controls move
-both calendars together, and Today returns to the current and next month.
+Registration, editing and mood logging remain unfinished prototypes.
+The registration form does not save data. Temporary cycle predictions are
+available on both the main page and the Predict page. Enter a last period start,
+cycle length and period duration to view estimated periods, fertile windows,
+ovulation and PMS. Each page keeps its own preview in memory; inputs are not
+saved anywhere or shared between pages, and reloading clears the preview.
+Submitting opens the following month; month navigation and Today remain
+available. These estimates cannot confirm ovulation and must not be used for
+contraception. All pages share the same navigation and styling.
 
 The offline tests cover calendar boundaries, session display, mocked Pod discovery
 and the no-Inrupt dependency policy. They do not verify a real login, Pod access,

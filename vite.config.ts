@@ -8,6 +8,7 @@ const appRoot = resolve(projectRoot, 'src')
 
 export default defineConfig({
   root: appRoot,
+  appType: 'mpa',
   publicDir: resolve(projectRoot, 'public'),
   plugins: [{
     name: 'app-version',
@@ -35,7 +36,6 @@ export default defineConfig({
         dashboard: resolve(appRoot, 'calendar/index.html'),
         edit: resolve(appRoot, 'period-data/index.html'),
         mood: resolve(appRoot, 'mood/index.html'),
-        statistics: resolve(appRoot, 'statistics/index.html'),
         registrationPrototype: resolve(appRoot, 'registration/prototype.html')
       }
     }
