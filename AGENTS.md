@@ -57,6 +57,13 @@ Do not reopen these without a concrete reason.
 
 - Always assume the data is in a Solid Pod.
 - Timestamps are UTC. Use `DateTime.UtcNow`, never `DateTime.Now`.
+- A user is registered only when signed in and a readable RDF registration marker exists at `<storage>/apps/PeriodTracker/registration.ttl` in an advertised Solid storage.
+- Treat a missing marker as unregistered; access or network errors are unknown/error states, not proof of registration or non-registration.
+- Use the exact, case-sensitive `<storage>/apps/PeriodTracker/` path. Do not migrate or delete resources from older or differently cased paths. Create the marker conditionally and never overwrite an existing resource.
+- If a WebID advertises multiple `space:storage` locations, let the user choose rather than silently selecting one. Registration writes require explicit consent; consent does not grant Solid permissions.
+- Recheck the active identity around asynchronous Pod operations; results from a logged-out or changed session must not update the UI or trigger redirects.
+- Redirect registered users to Predict on login. Gate Home/Get started and Period data/Mood according to registration state; keep Predict available.
+- Centralize namespace IRIs used by JS/TS in `src/data/prefixes.js`; keep Turtle `@prefix` declarations in Turtle files.
 
 ## When I correct you
 
