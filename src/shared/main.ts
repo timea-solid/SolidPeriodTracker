@@ -3,7 +3,7 @@ import 'solid-ui/components/account'
 import 'solid-ui/components/button'
 import { authn, authSession, store } from 'solid-logic'
 import { observeRegistration } from '../account/pod.ts'
-import { bindSession, observePredictAccess } from '../account/session.ts'
+import { bindSession, observeLogoutRedirect, observePredictAccess } from '../account/session.ts'
 import { bindRegistrationDialog } from '../registration/dialog.ts'
 
 const main = document.querySelector('main')
@@ -87,6 +87,10 @@ const predictAccess = observePredictAccess(authSession, {
   setMenuVisible: (visible) => predictMenu?.toggleAttribute('data-session-visible', visible),
   setContentVisible: (visible) => { if (predictContent) predictContent.hidden = !visible },
   navigateToHome: () => { if (predictContent) window.location.assign('/') }
+})
+observeLogoutRedirect(authSession, {
+  getPath: () => window.location.pathname,
+  navigateToHome: () => window.location.replace('/')
 })
 
 sessionInitialization.then(() => {

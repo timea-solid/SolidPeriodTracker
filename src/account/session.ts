@@ -7,6 +7,19 @@ export interface Session {
   events: { on(event: SessionEvent, handler: () => void): void };
 }
 
+export function observeLogoutRedirect (
+  session: Session,
+  options: {
+    getPath(): string;
+    navigateToHome(): void;
+  }
+): void {
+  session.events.on('logout', () => {
+    const path = options.getPath()
+    if (path !== '/' && path !== '/index.html') options.navigateToHome()
+  })
+}
+
 export type StatusElement = Pick<Node, 'textContent'>
 
 export function observePredictAccess (

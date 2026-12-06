@@ -17,6 +17,21 @@ const pages = [
   'registration/prototype.html'
 ]
 
+await test('Typography uses no more than three font families', () => {
+  const styles = [
+    fs.readFileSync(path.join(appRoot, 'shared/app.css'), 'utf8'),
+    fs.readFileSync(path.join(appRoot, 'calendar/calendar.css'), 'utf8'),
+  ].join('\n')
+  const families = new Set(
+    [...styles.matchAll(/font-family:\s*([^;]+);/g)]
+      .map((match) => match[1].trim())
+  )
+
+  assert.ok(families.size <= 3, `expected at most 3 font families, found ${families.size}: ${[...families].join(', ')}`)
+  assert.match(styles, /--font-serif:\s*Georgia,\s*serif;/)
+  assert.match(styles, /--font-sans:\s*system-ui,\s*-apple-system,\s*sans-serif;/)
+})
+
 await test('feature folders contain the screens and the Pod redirect targets registration', () => {
   for (const page of pages) {
     assert.ok(fs.existsSync(path.join(appRoot, page)), `missing src/${page}`)
@@ -78,12 +93,12 @@ await test('Get started explains Pod and app registration with session-specific 
   assert.doesNotMatch(registration, /data-session-status|You are not signed in\./)
   assert.match(main, /data-registration-audience/)
   assert.match(main, /authSession\.isActive \?\? authSession\.info\?\.isLoggedIn/)
-  assert.match(styles, /\.getting-started-page \.eyebrow\[aria-level="2"\]\s*\{[^}]*font-size:\s*0\.75rem;/)
+  assert.match(styles, /\.getting-started-page \.eyebrow\[aria-level="2"\]\s*\{[^}]*font-size:\s*var\(--text-xs\);/)
   assert.match(styles, /\.registration-steps\s*\{[^}]*grid-template-columns:\s*repeat\(2,/)
   assert.match(styles, /@media \(max-width: 640px\)[\s\S]*?\.registration-steps\s*\{[^}]*grid-template-columns:\s*1fr;/)
   assert.match(registration, /class="provider-cta-group"[\s\S]*class="helper-text provider-alternative"/)
   assert.match(styles, /\.provider-alternative\s*\{[^}]*text-align:\s*center;/)
-  assert.match(styles, /\.provider-alternative\s*\{[^}]*font-size:\s*0\.75rem;/)
+  assert.match(styles, /\.provider-alternative\s*\{[^}]*font-size:\s*var\(--text-xs\);/)
   assert.match(styles, /\.provider-alternative a\s*\{[^}]*color:\s*#806b70;/)
   assert.match(styles, /\.provider-cta-group\s*\{[^}]*width:\s*100%;[^}]*align-items:\s*center;/)
   assert.match(styles, /\.provider-cta-group \.provider-alternative\s*\{[^}]*width:\s*100%;/)
@@ -302,7 +317,7 @@ await test('registration consent label is centered and smaller', () => {
   const label = css.match(/#registration-form \.registration-consent\s*\{([^}]*)\}/)?.[1]
   assert.ok(label)
   assert.match(label, /max-width:\s*none;/)
-  assert.match(label, /font-size:\s*0\.875rem;/)
+  assert.match(label, /font-size:\s*var\(--text-sm\);/)
   assert.match(label, /text-align:\s*center;/)
 })
 
@@ -310,7 +325,7 @@ await test('registration status uses the eyebrow color without changing error st
   const html = fs.readFileSync(path.join(appRoot, 'registration/index.html'), 'utf8')
   const css = fs.readFileSync(path.join(appRoot, 'shared/app.css'), 'utf8')
   assert.match(html, /<p id="registration-status" aria-live="polite"><\/p>/)
-  assert.match(css, /\.eyebrow,\s*\.home-page \.section-title,\s*#registration-status\s*\{\s*color:\s*#a05868;\s*\}/)
+  assert.match(css, /\.eyebrow,\s*\.home-page \.section-title,\s*#registration-status\s*\{\s*[^}]*color:\s*#a05868;/)
   assert.match(html, /<p id="registration-error" role="alert"><\/p>/)
   assert.match(css, /#registration-dialog \[role="alert"\]:not\(:empty\)\s*\{\s*color:\s*#a3223d;\s*\}/)
 })

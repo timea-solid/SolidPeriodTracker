@@ -1,0 +1,6 @@
+export const vcard = 'http://www.w3.org/2006/vcard/ns#'
+export const space = 'http://www.w3.org/ns/pim/space#'
+export const ldp = 'http://www.w3.org/ns/ldp#'
+export const dcterms = 'http://purl.org/dc/terms/'
+export const owl = 'http://www.w3.org/2002/07/owl#'
+export const xsd = 'http://www.w3.org/2001/XMLSchema#'

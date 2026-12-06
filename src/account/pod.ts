@@ -1,13 +1,14 @@
 import { sym } from 'rdflib'
 import type { Store } from 'rdflib'
+import { ldp, space } from '../data/prefixes.js'
 import type { Session, StatusElement } from './session.ts'
 
 export type TrackerStore = Pick<Store, 'any' | 'each'> & {
   fetcher: { load(url: string): Promise<unknown> };
 }
 
-const storagePredicate = sym('http://www.w3.org/ns/pim/space#storage')
-const containsPredicate = sym('http://www.w3.org/ns/ldp#contains')
+const storagePredicate = sym(space + 'storage')
+const containsPredicate = sym(ldp + 'contains')
 
 async function findTrackerContainer (store: TrackerStore, webId: string, matches: (url: string) => Promise<boolean>): Promise<boolean> {
   await store.fetcher.load(webId)

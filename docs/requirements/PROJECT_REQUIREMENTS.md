@@ -14,7 +14,7 @@ Build a privacy-first period tracking web app using the Solid ecosystem. The app
 ## Existing model to preserve
 Use and respect the current vocabulary already defined in:
 - data/SolidPeriodTrackerVocabulary.ttl
-- data/SolidPeriodTrackerVocabulary.js
+- src/data/SolidPeriodTrackerVocabulary.js
 
 Important concept names:
 - PeriodEntry

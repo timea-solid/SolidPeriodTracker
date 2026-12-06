@@ -28,6 +28,26 @@ await test('session display follows restore, identity changes and logout without
   assert.equal(status.textContent, 'You are not signed in.')
 })
 
+await test('logout always redirects to the main Home page', async () => {
+  const { observeLogoutRedirect } = await import('../src/account/session.ts')
+  const handlers: Partial<Record<SessionEvent, () => void>> = {}
+  const session: Session = { isActive: true, events: { on (event, handler) { handlers[event] = handler } } }
+  let currentPath = '/calendar/'
+  let redirects = 0
+  observeLogoutRedirect(session, {
+    getPath: () => currentPath,
+    navigateToHome () {
+      redirects++
+      currentPath = '/'
+    }
+  })
+  handlers.logout?.()
+  assert.equal(currentPath, '/')
+  assert.equal(redirects, 1)
+  handlers.logout?.()
+  assert.equal(redirects, 1, 'already on Home must not redirect again')
+})
+
 await test('session restoration errors are visible without revealing exception details', async () => {
   const { bindSession } = await import('../src/account/session.ts')
   const handlers: Partial<Record<SessionEvent, () => void>> = {}

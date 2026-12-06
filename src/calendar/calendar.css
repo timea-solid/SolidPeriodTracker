@@ -17,7 +17,7 @@
 
 .cycle-card h2 {
   margin: 0 0 0.3rem;
-  font-size: 1.25rem;
+  font-size: var(--text-lg);
   font-weight: 700;
   letter-spacing: 0;
 }
@@ -33,7 +33,7 @@
 .calendar-description {
   margin: 0;
   color: #806b70;
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
 }
 
 .cycle-icon {
@@ -52,7 +52,7 @@
 .cycle-card label {
   margin-bottom: 0.6rem;
   color: #695157;
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
   font-weight: 650;
 }
 
@@ -81,7 +81,7 @@
   margin-bottom: 0.4rem;
   padding: 0.1rem;
   background: #fffdfc;
-  font-size: 1.1rem;
+  font-size: var(--text-lg);
   font-weight: 700;
   text-align: center;
 }
@@ -103,7 +103,7 @@
   border-radius: 50%;
   background: #fffdfc;
   color: #a64c60;
-  font-size: 1rem;
+  font-size: var(--text-md);
   line-height: 1;
   font-weight: 700;
 }
@@ -125,7 +125,7 @@
 .cycle-length-field small {
   display: block;
   color: #806b70;
-  font-size: 0.7rem;
+  font-size: var(--text-xs);
   text-align: center;
 }
 
@@ -141,7 +141,7 @@
 
 #cycle-error {
   color: #a3223d;
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
 }
 
 #cycle-error:empty,
@@ -209,7 +209,7 @@
 
 .calendar-month-header .calendar-month-header-selected-month {
   margin: 0;
-  font-size: 1rem;
+  font-size: var(--text-md);
   text-align: center;
 }
 
@@ -224,7 +224,7 @@
   border-radius: 50%;
   background: transparent;
   color: #a64c60;
-  font-size: 1.6rem;
+  font-size: var(--text-xl);
   line-height: 1;
 }
 
@@ -238,7 +238,7 @@
   width: auto;
   padding-inline: 0.75rem;
   border-radius: 999px;
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
 }
 
 .calendar-month-header button:hover {
@@ -254,7 +254,7 @@
 
 .day-of-week {
   color: #806b70;
-  font-size: 0.7rem;
+  font-size: var(--text-xs);
   font-weight: 650;
 }
 
@@ -263,7 +263,7 @@
   min-height: clamp(2.4rem, 4.5vw, 3.5rem);
   place-items: center;
   color: #695157;
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
 }
 
 .calendar-day > span {
@@ -326,7 +326,7 @@
   padding-top: 1rem;
   border-top: 1px solid #efded6;
   color: #746167;
-  font-size: 0.7rem;
+  font-size: var(--text-xs);
 }
 
 .calendar-legend > span {
