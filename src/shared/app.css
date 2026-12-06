@@ -147,8 +147,8 @@ solid-ui-account {
 }
 
 .eyebrow,
-.home-page .section-title,
-#registration-status {
+.home-page .section-title {
+  margin-bottom: 1rem;
   color: #a05868;
 }
 
