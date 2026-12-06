@@ -92,6 +92,23 @@ solid-ui-account {
   text-decoration: none;
 }
 
+.site-nav a[href="/registration/"]:not([data-registration-visible]) {
+  display: none;
+}
+
+.site-nav a[href="/"]:not([data-registration-visible]) {
+  display: none;
+}
+
+.site-nav a[href="/calendar/"]:not([data-session-visible]) {
+  display: none;
+}
+
+.site-nav a[href="/period-data/"]:not([data-registered-visible]),
+.site-nav a[href="/mood/"]:not([data-registered-visible]) {
+  display: none;
+}
+
 .site-nav a:hover,
 .site-nav a[aria-current="page"] {
   background: #f5e4e6;
@@ -99,11 +116,7 @@ solid-ui-account {
 }
 
 .page-content {
-  padding-block: 1.25rem 5rem;
-}
-
-.page-content.home-page {
-  padding-bottom: 0;
+  padding-block: 1.25rem 2rem;
 }
 
 .site-footer {
@@ -134,9 +147,14 @@ solid-ui-account {
 }
 
 .eyebrow,
+.home-page .section-title,
+#registration-status {
+  color: #a05868;
+}
+
+.eyebrow,
 .home-page .section-title {
   margin-bottom: 1rem;
-  color: #a05868;
   font-size: 0.7rem;
   font-weight: 750;
   letter-spacing: 0.14em;
@@ -305,6 +323,80 @@ solid-ui-account {
   color: #69483e;
 }
 
+.registration-steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 1.25rem;
+}
+
+.registration-step {
+  min-width: 0;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid #ecdedc;
+  border-radius: 1rem;
+  background: linear-gradient(145deg, #fff, #fbf2f1);
+  box-shadow: 0 0.6rem 1.5rem rgba(73, 54, 58, 0.06);
+}
+
+.registration-step + .registration-step {
+  background: #fff;
+}
+
+.provider-alternative {
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.provider-alternative a {
+  color: #806b70;
+}
+
+.provider-cta-group {
+  display: flex;
+  width: 100%;
+  max-width: 100%;
+  flex-direction: column;
+  align-items: center;
+}
+
+.provider-cta-group .provider-alternative {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+.getting-started-page .eyebrow[aria-level="2"] {
+  margin-bottom: 0.75rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+#registration-dialog article {
+  width: min(100%, 32rem);
+}
+
+#registration-form .registration-consent {
+  max-width: none;
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+#registration-status {
+  text-align: center;
+}
+
+#submit-registration {
+  display: flex;
+  width: fit-content;
+  margin-inline: auto;
+}
+
+#registration-dialog [role="alert"]:not(:empty) {
+  color: #a3223d;
+}
+
 [data-session-error]:not(:empty), [data-pod-error]:not(:empty) {
   color: #a3223d;
 }
@@ -331,11 +423,15 @@ solid-ui-account {
   }
 
   .page-content {
-    padding-block: 1rem 3rem;
+    padding-block-start: 1rem;
   }
 
   .hero,
   .welcome-details {
+    grid-template-columns: 1fr;
+  }
+
+  .registration-steps {
     grid-template-columns: 1fr;
   }
 

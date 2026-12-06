@@ -9,6 +9,33 @@ export interface Session {
 
 export type StatusElement = Pick<Node, 'textContent'>
 
+export function observePredictAccess (
+  session: Session,
+  options: {
+    setMenuVisible(visible: boolean): void;
+    setContentVisible(visible: boolean): void;
+    navigateToHome(): void;
+  }
+): { update(available: boolean): void } {
+  let checked = false
+
+  function update (available: boolean) {
+    checked = true
+    const loggedIn = session.isActive ?? session.info?.isLoggedIn
+    const visible = available && loggedIn === true
+    options.setMenuVisible(visible)
+    options.setContentVisible(visible)
+    if (available && loggedIn === false) options.navigateToHome()
+  }
+
+  for (const event of ['login', 'logout', 'sessionRestore', 'sessionChange'] as const) {
+    session.events.on(event, () => {
+      if (checked) update(true)
+    })
+  }
+  return { update }
+}
+
 export async function bindSession (
   authn: { checkUser(): Promise<unknown> },
   session: Session,

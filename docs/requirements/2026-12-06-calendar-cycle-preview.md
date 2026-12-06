@@ -172,3 +172,12 @@ Browser verification was attempted but localhost access remains blocked by domai
 4. Report results and any unverified browser appearance. Retain this plan as required for changes affecting more than three files.
 
 **Results:** The navigation-label regression test failed before the rename. `node --import tsx --test tests/site.test.ts` passed all 11 tests, including the "Predict" label on every page and unchanged routes. `npm test` passed all 30 tests. `npm run build`, `npm run lint`, and `git diff --check` passed; the shared-bundle size warning remains. Browser appearance was not verified.
+
+## Signed-in Predict page (approved)
+
+- Show the Predict menu item and `/calendar/` page only when the session is confirmed signed in; registration is not required.
+- Hide the item and page content while restoring or checking the session. On a direct signed-out visit or logout, redirect to Home; keep session errors visible without redirecting when session restoration fails.
+- Update visibility on login, logout, and identity/session changes. The gate uses session state independently of Pod registration checks.
+- Keep the separate temporary prediction calculator on Home unchanged and available to signed-out visitors, as previously approved.
+- Add failing focused tests first for signed-out, signed-in unregistered, signed-in registered, session failure, logout, and restored-session behavior, plus menu and direct-page wiring. Use fake sessions, not live APIs.
+- Run focused tests, the full suite, build, lint, and `git diff --check`; retain this plan because the change affects shared navigation and multiple files.
