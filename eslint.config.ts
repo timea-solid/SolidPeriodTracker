@@ -10,11 +10,23 @@ export default [
     ignores: [
       'node_modules/**',
       '*.js',
+      'src/data/SolidPeriodTrackerVocabulary.js',
       'docs/**',
       '**/*.html',
       '**/*.md',
       '**/*.json'
     ]
+  },
+  {
+    files: ['src/data/prefixes.js'],
+    ...tseslint.configs.disableTypeChecked,
+    rules: {
+      ...tseslint.configs.disableTypeChecked.rules,
+      '@stylistic/semi': ['error', 'never'],
+      '@stylistic/quotes': ['error', 'single', { avoidEscape: false }],
+      semi: 'off',
+      quotes: 'off',
+    }
   },
   {
     files: ['**/*.ts'],
@@ -31,8 +43,10 @@ export default [
       }
     },
     rules: {
-      semi: ['error', 'never'],
-      quotes: ['error', 'single'],
+      '@stylistic/semi': ['error', 'never'],
+      '@stylistic/quotes': ['error', 'single', { avoidEscape: false }],
+      semi: 'off',
+      quotes: 'off',
       // Disable ESLint rules that TypeScript handles better
       'no-unused-vars': 'off', // TypeScript handles this via noUnusedLocals
       'no-undef': 'off', // TypeScript handles undefined variables
@@ -48,8 +62,10 @@ export default [
       },
     },
     rules: {
-      semi: ['error', 'never'],
-      quotes: ['error', 'single'],
+      '@stylistic/semi': ['error', 'never'],
+      '@stylistic/quotes': ['error', 'single', { avoidEscape: false }],
+      semi: 'off',
+      quotes: 'off',
       // Disable ESLint rules that TypeScript handles better
       'no-unused-vars': 'off', // TypeScript handles this via noUnusedLocals
       'no-undef': 'off', // TypeScript handles undefined variables
